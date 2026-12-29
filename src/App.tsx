@@ -1,6 +1,9 @@
+import { useEffect } from "react";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
 import redirects from "./data/redirects.json";
+import { dismissLoader } from "./lib/loader";
+import { startSmoothScroll } from "./lib/smoothScroll";
 import AlquilerPage from "./pages/AlquilerPage";
 import ArenadoPage from "./pages/ArenadoPage";
 import ConsultaPage from "./pages/ConsultaPage";
@@ -39,6 +42,7 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
+  useEffect(() => void dismissLoader().then(startSmoothScroll), []);
   return (
     <LanguageProvider>
       <RouterProvider router={router} />

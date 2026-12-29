@@ -43,18 +43,6 @@ test("el óxido termina en pintura clara", async ({ page }) => {
   expect(painted.light).toBeGreaterThan(rust.light + 0.25);
 });
 
-test("la maqueta se va llenando: cada momento suma a la planta", async ({ page }) => {
-  // El techo rojo es de la nave nueva: aparece recién en el último.
-  const red = [];
-  for (const moment of ["arranque", "taller", "entrega", "naves"]) {
-    await page.goto(`/stills.html?plant=${moment}&w=1200&h=750`);
-    await page.waitForSelector("body[data-ready='1']", { timeout: 8000 });
-    red.push((await readPixels(page)).red);
-  }
-  expect(red.slice(0, 3)).toEqual([0, 0, 0]);
-  expect(red[3]).toBeGreaterThan(500);
-});
-
 test("destruir la escena libera todo", async ({ page }) => {
   const problems: string[] = [];
   page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()));

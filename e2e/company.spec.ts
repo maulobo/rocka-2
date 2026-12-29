@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 const PATH = "/nosotros";
-const MOMENTS = ["2013 Arrancamos", "2023 Taller propio", "17 piletas en 3 meses", "2026 RC estructuras"];
+const MOMENTS = ["2013 Arranca Rolcka", "2023 Metalúrgica propia", "2025 17 piletas en 3 meses", "2026 RC estructuras"];
 const VALUES = [
   "Compromiso",
   "Flexibilidad",
@@ -16,50 +16,51 @@ const VALUES = [
 
 const heading = (page: Page, name: string) => page.getByRole("heading", { name, exact: true });
 
-test("nada se mueve: ni sola ni al bajar, y no se baja el 3D", async ({ page }) => {
+test("abre con el taller a pantalla completa, sin 3D", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
   await page.goto(PATH);
-  await expect(heading(page, "Así venimos creciendo.")).toBeInViewport({ ratio: 1 });
+  await expect(heading(page, "Detrás de cada equipo hay una empresa.")).toBeInViewport({ ratio: 1 });
+  const photo = page.locator("main header img");
+  await expect.poll(() => photo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  const { width, height } = page.viewportSize()!;
+  expect(await photo.boundingBox()).toMatchObject({ x: 0, y: 0, width, height });
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await page.waitForTimeout(400);
+  await expect(page.locator("canvas")).toHaveCount(0);
+  expect(requests.filter((url) => /Scene|stage-|planta/.test(url))).toEqual([]);
+});
+
+test("las fotos no se mueven al bajar: lo único que se anima son los textos", async ({ page }) => {
+  await page.goto(PATH);
+  await expect(page.locator("#loader")).toHaveCount(0);
   const places = () =>
-    page.locator("main :is(h1, h2, header img, ol img)").evaluateAll((all) =>
+    page.locator("main :is(header img, ol img, ol svg)").evaluateAll((all) =>
       all.map((e) => {
-        const { left, top } = e.getBoundingClientRect();
-        return [Math.round(left), Math.round(top + scrollY), getComputedStyle(e).opacity];
+        const { left, top, width, height } = e.getBoundingClientRect();
+        return [left, top + scrollY, width, height].map(Math.round);
       }),
     );
-  await page.evaluate(() => document.fonts.ready);
   const before = await places();
-  for (const part of [0.1, 0.25, 0.5]) {
+  for (const part of [0.15, 0.35]) {
     await page.evaluate((part) => scrollTo({ top: part * document.documentElement.scrollHeight, behavior: "instant" }), part);
     await page.waitForTimeout(150);
     expect(await places(), `al ${part * 100} %`).toEqual(before);
-    expect(await page.locator("main").evaluate((e) => e.getAnimations({ subtree: true }).length)).toBe(0);
   }
-  await expect(page.locator("canvas")).toHaveCount(0);
-  expect(requests.filter((url) => /Scene|stage-/.test(url))).toEqual([]);
 });
 
 test("la historia se lee en cuatro momentos, cada uno con su imagen", async ({ page }) => {
   await page.goto(PATH);
   const moments = page.getByRole("region", { name: "Cómo creció Rolcka" }).getByRole("listitem");
   await expect(moments.getByRole("heading")).toHaveText(MOMENTS);
-  for (const moment of await moments.all()) {
+  for (const moment of (await moments.all()).slice(0, 3)) {
     await moment.scrollIntoViewIfNeeded();
     const image = moment.getByRole("img");
     await expect.poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     expect(await image.getAttribute("alt")).toBeTruthy();
   }
-});
-
-test("sobre el fondo claro el menú va en azul, y en el resto del sitio en blanco", async ({ page }) => {
-  // En pantallas anchas se ven los links; en celular, el botón del menú.
-  const item = page.locator("body header").first().locator("nav a, > button").locator("visible=true").first();
-  const color = () => item.evaluate((e) => getComputedStyle(e).color);
-  await page.goto(PATH);
-  await expect.poll(color).toBe("rgb(6, 24, 102)");
-  await page.goto("/servicios");
-  await expect.poll(color).toBe("rgb(255, 255, 255)");
+  // De las naves todavía no hay fotos: va el dibujo.
+  await expect(moments.last().locator("svg")).toBeVisible();
 });
 
 test("misión, visión, los nueve valores y los clientes", async ({ page }) => {

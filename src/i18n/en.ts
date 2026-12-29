@@ -254,34 +254,35 @@ export const en: Copy = {
   company: {
     storyLabel: "How Rolcka grew",
     opening: {
-      title: ["This is how", "we grow."],
+      title: ["Behind every unit", "there is a company."],
       text: "We are a team of specialist professionals, committed to the industrial, social and environmental development of the oil and gas sector.",
     },
-    plantAlt: "Scale model of a plant: the Rolcka workshop, a larger shed with a red roof and 17 tanks in a row.",
+    photoAlt: "The Rolcka workshop, with two finished blowdown tanks.",
+    photos: {
+      camion: "Truck loaded with two blue centrifugal pumps and a white diesel cistern.",
+      casco: "A freshly welded tank, still in bare steel, inside the workshop.",
+      pileta: "Finished storage tank, white, with stairs and yellow handrails.",
+    },
     moments: {
       arranque: {
         mark: "2013",
-        title: "We started",
-        text: "Rolcka is founded in Neuquén, with services and equipment for the oil and gas sector.",
-        alt: "The model's base almost empty, with the first equipment: two pumps, a cistern and a tank.",
+        title: "Rolcka begins",
+        text: "In Neuquén, with services and equipment for the oil and gas sector.",
       },
       taller: {
         mark: "2023",
-        title: "Our own workshop",
+        title: "Our own metal shop",
         text: "We took over a metal shop and began developing our own equipment, around what each client needs.",
-        alt: "The same model, now with the workshop shed and a tank being built inside.",
       },
       entrega: {
-        mark: "17",
-        title: "tanks in 3 months",
+        mark: "2025",
+        title: "17 tanks in 3 months",
         text: "Designed, built and delivered between November 2025 and February 2026.",
-        alt: "The model with 17 finished tanks, lined up in front of the workshop.",
       },
       naves: {
         mark: "2026",
         title: "RC estructuras",
         text: "We added a business unit that develops turnkey industrial buildings: engineering, fabrication and assembly.",
-        alt: "The complete model, with a second, larger shed with a red roof.",
       },
     },
     missionTitle: "Mission",

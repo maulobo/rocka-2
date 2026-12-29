@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
 import Button from "./Button";
 import Logo from "./Logo";
+import SiteLink from "./SiteLink";
 
 type BarState = "clear" | "solid" | "hidden";
 
@@ -34,7 +35,7 @@ function useBarState(pathname: string): BarState {
 }
 
 const BAR: Record<BarState, string> = {
-  clear: "sobre-claro:text-noche sobre-claro:[&_:focus-visible]:outline-noche",
+  clear: "",
   solid: "bg-plano",
   hidden: "-translate-y-full focus-within:translate-y-0 focus-within:bg-plano",
 };
@@ -60,20 +61,20 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-40 flex items-center gap-8 px-margen py-4 transition-[translate,background-color] duration-300 md:py-5 ${BAR[state]}`}
     >
-      <Link to="/" aria-label={home} className="-my-4 -ml-margen mr-auto self-stretch md:-my-5">
+      <SiteLink to="/" aria-label={home} className="-my-4 -ml-margen mr-auto self-stretch md:-my-5">
         <Logo className="h-full pl-margen" />
-      </Link>
+      </SiteLink>
 
       <nav aria-label={nav.label} className="hidden items-center gap-5 md:flex lg:gap-8">
         {links.map(({ to, label }) => (
-          <Link
+          <SiteLink
             key={to}
             to={to}
             aria-current={current(to) ? "page" : undefined}
             className="py-2 font-medium decoration-2 underline-offset-[0.4em] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-rojo"
           >
             {label}
-          </Link>
+          </SiteLink>
         ))}
         <button
           type="button"
@@ -83,7 +84,7 @@ export default function Nav() {
         >
           {nav.switchLang}
         </button>
-        <Button to="/contacto" className="sobre-claro:hover:bg-noche sobre-claro:hover:text-tiza">{nav.contact}</Button>
+        <Button to="/contacto">{nav.contact}</Button>
       </nav>
 
       <button
@@ -110,9 +111,9 @@ export default function Nav() {
         <ul className="mt-auto flex flex-col gap-3 pb-10">
           {[...links, { to: "/contacto", label: nav.contact }].map(({ to, label }) => (
             <li key={to}>
-              <Link to={to} onClick={() => menu.current?.close()} className="titulo block py-2">
+              <SiteLink to={to} onClick={() => menu.current?.close()} className="titulo block py-2">
                 {label}
-              </Link>
+              </SiteLink>
             </li>
           ))}
         </ul>

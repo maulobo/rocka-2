@@ -8,6 +8,13 @@
     <meta name="theme-color" content="#1c2028" />
   </head>
   <body>
+    <!-- El loader va acá para verse antes de que baje el JavaScript. Lo retira src/lib/loader.ts. -->
+    <div id="loader" aria-hidden="true">
+      <svg viewBox="0 0 800 565">
+        <path fill="#222a51" d="M0 15H193L555 560H367ZM612 15H800L625 280 530 139Z" />
+        <path fill="#a92812" d="M404 5 777 560H592L311 139ZM171 325 263 460 195 560H12Z" />
+      </svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

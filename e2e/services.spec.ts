@@ -21,6 +21,7 @@ test("cada servicio se muestra con una foto real, descripta", async ({ page }) =
 test("pasar el mouse no cambia la foto", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "solo con mouse");
   await page.goto("/servicios");
+  await expect(page.locator("#loader")).toHaveCount(0);
   const photo = photos(page).first();
   await photo.scrollIntoViewIfNeeded();
   await page.mouse.move(2, 2);

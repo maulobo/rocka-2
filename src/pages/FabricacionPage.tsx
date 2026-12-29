@@ -4,6 +4,7 @@ import BlueprintImage from "../ui/BlueprintImage";
 import ContactCall from "../ui/ContactCall";
 import PageHeader from "../ui/PageHeader";
 import Photo from "../ui/Photo";
+import { RiseText, RiseTitle } from "../ui/Rise";
 
 /** En el mismo orden que `copy.fabrication.groups`. */
 const DRAWINGS: EquipmentKind[] = ["cisterna-gasoil", "estructura", "piping", "modulo"];
@@ -17,8 +18,8 @@ export default function FabricacionPage() {
       <section aria-labelledby="tanks" className="bg-tiza px-margen py-[clamp(4rem,12vh,8.5rem)] text-tinta">
         <div className="grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
           <div>
-            <h2 id="tanks" className="titulo text-noche">{tanks.title}</h2>
-            <p className="cuerpo mt-3 max-w-[44ch]">{tanks.text}</p>
+            <RiseTitle id="tanks" text={tanks.title} className="text-noche" />
+            <RiseText className="mt-3 max-w-[44ch]">{tanks.text}</RiseText>
             <Photo name="terminar" shape="half" compact="mini" alt={tanks.alt} className="mt-[clamp(1.5rem,4vh,2.5rem)] h-auto w-full" />
           </div>
           <div>
@@ -52,8 +53,8 @@ export default function FabricacionPage() {
       </div>
       <section className="bg-noche pt-[clamp(3.5rem,9vh,6.5rem)]">
         <div className="relative px-margen">
-          <h2 className="titulo">{fabrication.caseTitle}</h2>
-          <p className="cuerpo mt-3 max-w-[50ch] text-bruma">{fabrication.caseText}</p>
+          <RiseTitle text={fabrication.caseTitle} />
+          <RiseText className="mt-3 max-w-[50ch] text-bruma">{fabrication.caseText}</RiseText>
         </div>
         {/* La parte de arriba de la imagen es cielo vacío: el texto se le sube encima. */}
         <picture>

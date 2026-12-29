@@ -41,17 +41,20 @@ const [left, top, right, bottom] = frame(0)
   .reduce(([l, t, r, b], [x, y]) => [Math.min(l, x), Math.min(t, y), Math.max(r, x), Math.max(b, y)], [Infinity, Infinity, -Infinity, -Infinity]);
 const VIEW_BOX = [left - 3, top - 3, right - left + 6, bottom - top + 6].map((n) => n.toFixed(1)).join(" ");
 
+type Props = { className?: string; /** Ya dibujada, sin animación. */ still?: boolean };
+
 /** Una nave industrial en alambre. Se dibuja sola al entrar en pantalla: primero los pórticos. */
-export default function ShedDrawing({ className = "" }: { className?: string }) {
+export default function ShedDrawing({ className = "", still = false }: Props) {
   const svg = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
+    if (still) return;
     const element = svg.current!;
     return watchVisible(element, (visible) => visible && element.setAttribute("data-drawn", ""), { threshold: 0.3 });
-  }, []);
+  }, [still]);
 
   return (
-    <svg ref={svg} viewBox={VIEW_BOX} aria-hidden="true" className={`group ${className}`}>
+    <svg ref={svg} data-drawn={still ? "" : undefined} viewBox={VIEW_BOX} aria-hidden="true" className={`group ${className}`}>
       {[...frames, ...long].map((d, i) => (
         <path
           key={d}

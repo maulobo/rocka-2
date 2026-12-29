@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import { RiseTitle } from "./Rise";
 
 const TONES = {
   plano: "bg-plano text-tiza",
@@ -17,9 +18,7 @@ export default function Band({ title, tone = "plano", className = "", children }
       className={`px-margen py-[clamp(4rem,11vh,8rem)] ${TONES[tone]} ${className}`}
     >
       {title && (
-        <h2 id={id} className="titulo mb-[clamp(1.75rem,5vh,3rem)] max-w-[24ch]">
-          {title}
-        </h2>
+        <RiseTitle id={id} text={title} className="mb-[clamp(1.75rem,5vh,3rem)] max-w-[24ch]" />
       )}
       {children}
     </section>

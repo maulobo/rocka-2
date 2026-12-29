@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState, type ComponentType, type Ref } from "react";
 import { range } from "../lib/math";
+import { revealed } from "../lib/loader";
+import { pageSettled, prefersReducedMotion } from "../lib/motion";
+import { lower, raise } from "../lib/rise";
+import { isSmooth } from "../lib/smoothScroll";
 import { watchVisible } from "../lib/watchVisible";
 import type { StoryScene } from "../scene/player";
 import StoryStills, { type Resume } from "./StoryStills";
 import { isCompact, opacityIn, stepIn, type Step } from "./script";
 
-/** Qué tan rápido alcanza la escena al scroll. Más alto, más pegada. */
-const FOLLOW = 7;
+/** Qué tan rápido alcanza la escena al scroll. Más alto, más pegada. Con Lenis el scroll ya viene suavizado. */
+const followRate = () => (isSmooth() ? 14 : 7);
 
 export type StoryTextProps<Id extends string> = { id: Id; ref?: Ref<HTMLDivElement>; className?: string };
 
@@ -29,10 +33,13 @@ export type StoryProps<Id extends string> = {
   background: { animated: string; still: (id: Id) => string };
 };
 
+/** Desde qué opacidad sube el título de un paso: antes de eso no se lo vería moverse. */
+const LEGIBLE = 0.4;
+
 /** Una historia que avanza con el scroll: animada en 3D, o en imágenes si no se puede o no conviene. */
 export default function StoryStage<Id extends string>(props: StoryProps<Id>) {
   const [stills, setStills] = useState<{ resume: Resume<Id> } | null>(() =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? { resume: null } : null,
+    prefersReducedMotion() ? { resume: null } : null,
   );
   if (stills) return <StoryStills {...props} resume={stills.resume} />;
   return <AnimatedStory {...props} onFail={(resume) => setStills({ resume })} />;
@@ -87,6 +94,8 @@ function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
         const opacity = opacityIn(steps, p, id);
         element.style.opacity = String(opacity);
         element.style.visibility = opacity > 0 ? "visible" : "hidden";
+        if (opacity === 0) lower(element);
+        else if (opacity >= LEGIBLE && !element.dataset.sube) void raise(element);
       }
       textElements[0].element.style.transform = `translateY(${range(p, 0, steps[0].to) * -18}vh)`;
       countElement.textContent = String(count(p));
@@ -101,7 +110,7 @@ function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
       previous = now;
       if (progress === goal) return;
       if (progress < 0) progress = goal;
-      progress += (goal - progress) * (1 - Math.exp(-elapsed * FOLLOW));
+      progress += (goal - progress) * (1 - Math.exp(-elapsed * followRate()));
       if (Math.abs(goal - progress) < 0.00005) progress = goal;
       show(progress);
     };
@@ -137,7 +146,8 @@ function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
         scene = loaded;
         scene.resize(canvasHost.clientWidth, canvasHost.clientHeight);
         scene.setProgress(Math.max(0, progress));
-        await scene.ready;
+        // El plano se empieza a dibujar cuando ya no lo tapa el loader.
+        await Promise.all([scene.ready, revealed]);
         if (cancelled) return;
         canvasHost.replaceChildren(canvas);
         play();
@@ -148,8 +158,8 @@ function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
       }
     };
 
-    // El 3D arranca después de que el título ya se pintó.
-    const paint = requestAnimationFrame(() => setTimeout(() => !cancelled && start()));
+    // El 3D arranca después de que el título ya se pintó y la página terminó de entrar: prepararlo traba algún cuadro.
+    const paint = requestAnimationFrame(() => setTimeout(() => void pageSettled().then(() => void (cancelled || start()))));
     const resize = new ResizeObserver(() => scene?.resize(canvasHost.clientWidth, canvasHost.clientHeight));
     resize.observe(canvasHost);
     const unwatch = watchVisible(track, (now) => {
@@ -182,7 +192,7 @@ function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
       aria-label={label}
       className={`relative ${className}`}
     >
-      <div ref={stage} className={`fixed inset-x-0 top-0 h-lvh overflow-hidden ${background.animated}`}>
+      <div ref={stage} data-guiado className={`fixed inset-x-0 top-0 h-lvh overflow-hidden ${background.animated}`}>
         <div
           ref={host}
           aria-hidden="true"

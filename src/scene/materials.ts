@@ -116,15 +116,6 @@ export const createDecalTexture = (anisotropy: number) =>
     paintName(c, 512, 800, 960, 190);
   });
 
-/** Cartel del frente del taller: el logo en una línea, sobre blanco. */
-export const createSignTexture = (anisotropy: number) =>
-  brandTexture(1024, 256, anisotropy, (c) => {
-    c.fillStyle = "#fff";
-    c.fillRect(0, 0, 1024, 256);
-    paintSymbol(c, 60, 62, 0.235);
-    paintName(c, 620, 181, 680, 146);
-  });
-
 export function decalMaterial(map: Texture) {
   return new MeshStandardMaterial({ map, transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 });
 }

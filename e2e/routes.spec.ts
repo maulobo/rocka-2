@@ -31,7 +31,8 @@ test("Vercel redirige igual que la app y no deja rutas en 404", () => {
     permanent: true,
   }));
   expect(vercel.redirects).toEqual(expected);
-  expect(vercel.rewrites).toEqual([{ source: "/(.*)", destination: "/index.html" }]);
+  // Un archivo de assets que ya no existe tiene que dar error, no la página de inicio guardada con ese nombre.
+  expect(vercel.rewrites).toEqual([{ source: "/((?!assets/).*)", destination: "/index.html" }]);
 });
 
 test("?lang=en muestra inglés y no deja el parámetro en la dirección", async ({ page }) => {

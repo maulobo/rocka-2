@@ -252,34 +252,35 @@ export const es = {
   company: {
     storyLabel: "Cómo creció Rolcka",
     opening: {
-      title: ["Así venimos", "creciendo."],
+      title: ["Detrás de cada equipo", "hay una empresa."],
       text: "Somos un equipo de profesionales especialistas, comprometidos con el desarrollo industrial, social y ambiental del sector Oil\u00a0&\u00a0Gas.",
     },
-    plantAlt: "Maqueta de una planta: el taller de Rolcka, una nave más grande de techo rojo y 17 piletas en fila.",
+    photoAlt: "El taller de Rolcka, con dos piletas de desfogue terminadas.",
+    photos: {
+      camion: "Camión cargado con dos bombas centrífugas azules y una cisterna de gasoil blanca.",
+      casco: "Una pileta recién soldada, con la chapa a la vista, dentro del taller.",
+      pileta: "Pileta de acumulación terminada, blanca, con escalera y barandas amarillas.",
+    },
     moments: {
       arranque: {
         mark: "2013",
-        title: "Arrancamos",
-        text: "Nace Rolcka en Neuquén, con servicios y equipos para el sector Oil\u00a0&\u00a0Gas.",
-        alt: "La placa de la maqueta casi vacía, con los primeros equipos: dos bombas, una cisterna y un tanque.",
+        title: "Arranca Rolcka",
+        text: "En Neuquén, con servicios y equipos para el sector Oil\u00a0&\u00a0Gas.",
       },
       taller: {
         mark: "2023",
-        title: "Taller propio",
+        title: "Metalúrgica propia",
         text: "Incorporamos una metalúrgica y empezamos a desarrollar nuestros propios equipos, según lo que necesita cada cliente.",
-        alt: "La misma maqueta, ahora con el galpón del taller y una pileta en construcción adentro.",
       },
       entrega: {
-        mark: "17",
-        title: "piletas en 3 meses",
+        mark: "2025",
+        title: "17 piletas en 3 meses",
         text: "Diseñadas, fabricadas y entregadas entre noviembre de 2025 y febrero de 2026.",
-        alt: "La maqueta con 17 piletas terminadas, en fila frente al taller.",
       },
       naves: {
         mark: "2026",
         title: "RC estructuras",
         text: "Sumamos una unidad de negocios que desarrolla naves industriales llave en mano: ingeniería, fabricación y montaje.",
-        alt: "La maqueta completa, con una segunda nave más grande, de techo rojo.",
       },
     },
     missionTitle: "Misión",

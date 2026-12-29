@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
 import { SITE, whatsappUrl } from "../data/site";
 import { es } from "../i18n/es";
@@ -7,6 +6,8 @@ import { buildContactUrl, type ContactData } from "../lib/contactWhatsapp";
 import { Field, FormButton, Select, Sheet, TextArea, TextInput } from "../ui/form";
 import MessageReady from "../ui/MessageReady";
 import PageHeader from "../ui/PageHeader";
+import SiteLink from "../ui/SiteLink";
+import { RiseTitle } from "../ui/Rise";
 
 export default function ContactPage() {
   const { contact } = useLanguage().copy;
@@ -26,12 +27,12 @@ export default function ContactPage() {
           <div className="border-t border-tiza/30 pt-8">
             <h2 className="subtitulo">{contact.orderTitle}</h2>
             <p className="mt-3 mb-3 max-w-[36ch] text-bruma">{contact.orderText}</p>
-            <Link
+            <SiteLink
               to="/consulta"
               className="inline-block py-1.5 font-[650] underline decoration-2 underline-offset-[0.35em] hover:decoration-rojo"
             >
               {contact.orderButton}
-            </Link>
+            </SiteLink>
           </div>
         </div>
       </div>
@@ -111,7 +112,7 @@ function ContactForm() {
 
   return (
     <form noValidate onSubmit={submit} className="space-y-6">
-      <h2 className="titulo mb-8">{contact.formTitle}</h2>
+      <RiseTitle text={contact.formTitle} className="mb-8" />
       <Field label={contact.name} error={errorFor("name")}>
         <TextInput ref={name} value={data.name} onChange={set("name")} autoComplete="name" />
       </Field>

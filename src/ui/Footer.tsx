@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
 import { SITE, whatsappUrl } from "../data/site";
 import Logo from "./Logo";
+import SiteLink from "./SiteLink";
 
 const LINK = "inline-block py-1 underline-offset-4 hover:underline";
 
@@ -11,9 +11,9 @@ export default function Footer() {
     <footer className="relative z-10 bg-noche px-margen pt-[clamp(3.5rem,9vh,6rem)] pb-8">
       <div className="grid gap-x-12 gap-y-12 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <Link to="/" aria-label={home} className="-ml-margen inline-block">
+          <SiteLink to="/" aria-label={home} className="-ml-margen inline-block">
             <Logo className="py-4 pl-margen" />
-          </Link>
+          </SiteLink>
           <p className="mt-5 max-w-[30ch] text-bruma">
             {footer.tagline} {footer.place}.
           </p>
@@ -29,11 +29,11 @@ export default function Footer() {
         <div>
           <h2 className="mb-3 font-[650]">{footer.explore}</h2>
           <ul className="text-bruma">
-            <li><Link className={LINK} to="/servicios">{nav.services}</Link></li>
-            <li><Link className={LINK} to="/servicios/alquiler">{nav.equipment}</Link></li>
-            <li><Link className={LINK} to="/nosotros">{nav.company}</Link></li>
-            <li><Link className={LINK} to="/consulta">{footer.order}</Link></li>
-            <li><Link className={LINK} to="/links">{footer.links}</Link></li>
+            <li><SiteLink className={LINK} to="/servicios">{nav.services}</SiteLink></li>
+            <li><SiteLink className={LINK} to="/servicios/alquiler">{nav.equipment}</SiteLink></li>
+            <li><SiteLink className={LINK} to="/nosotros">{nav.company}</SiteLink></li>
+            <li><SiteLink className={LINK} to="/consulta">{footer.order}</SiteLink></li>
+            <li><SiteLink className={LINK} to="/links">{footer.links}</SiteLink></li>
           </ul>
         </div>
       </div>

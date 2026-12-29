@@ -20,7 +20,7 @@ if (!initial.length || !scene.length) throw new Error("No encuentro el JS inicia
 
 const rows = [
   ["JS inicial (gzip)", gzipped(initial), 130_000],
-  ["Escena 3D (gzip)", gzipped(scene), 200_000],
+  ["JS diferido: 3D y scroll (gzip)", gzipped(scene), 200_000],
   ["Imagen más pesada", Math.max(...files.filter((file) => /\.(webp|jpg|png)$/.test(file)).map((file) => statSync(file).size)), 280_000],
   ["dist completo", files.reduce((sum, file) => sum + statSync(file).size, 0), 10_000_000],
 ];

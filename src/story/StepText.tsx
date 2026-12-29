@@ -1,9 +1,11 @@
-import { Link } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
+import { useRise } from "../lib/rise";
 import type { StoryTextProps } from "./StoryStage";
 import type { StepId } from "./timeline";
+import SiteLink from "../ui/SiteLink";
+import { RiseText, RiseTitle, Word } from "../ui/Rise";
 
-const BODY = "cuerpo text-bruma";
+const BODY = "text-bruma";
 
 /** Dónde se apoya cada texto dentro de una pantalla. La portada ocupa la pantalla entera. */
 const PLACE: Record<StepId, string> = {
@@ -25,14 +27,14 @@ export default function StepText({ id, ref, className = "" }: StoryTextProps<Ste
       {id === "flota" && <Fleet {...steps.flota} />}
       {id !== "plano" && id !== "flota" && (
         <>
-          <h2 className="titulo mb-3">{steps[id].title}</h2>
-          <p className={`max-w-[38ch] ${BODY}`}>{steps[id].text}</p>
-          <Link
+          <RiseTitle text={steps[id].title} className="mb-3" />
+          <RiseText className={`max-w-[38ch] ${BODY}`}>{steps[id].text}</RiseText>
+          <SiteLink
             to={steps[id].link.to}
             className="mt-3 inline-block py-1.5 font-[650] underline decoration-2 underline-offset-[0.35em] hover:decoration-rojo"
           >
             {steps[id].link.label}
-          </Link>
+          </SiteLink>
         </>
       )}
     </div>
@@ -43,26 +45,25 @@ function Opening({ title, text }: { title: string; text: string }) {
   const [first, second] = title.split(/, /);
   return (
     <div className="absolute bottom-[clamp(5.5rem,13svh,9rem)] left-margen pr-margen md:bottom-[clamp(2.5rem,7svh,5rem)]">
-      <h1 className="titulo">
-        <span className="block">{first},</span> <span className="block">{second}</span>
-      </h1>
-      <p className={`mt-3 max-w-[46ch] ${BODY}`}>{text}</p>
+      <RiseTitle as="h1" text={[`${first},`, second]} />
+      <RiseText className={`mt-3 max-w-[46ch] ${BODY}`}>{text}</RiseText>
     </div>
   );
 }
 
 function Fleet({ title, text }: { title: string; text: string }) {
   const [number, ...words] = title.split(" ");
+  const heading = useRise<HTMLHeadingElement>();
   return (
     <>
       {/* El lector de pantalla recibe siempre la cifra final, no la cuenta. */}
-      <h2 aria-label={title} className="titulo mb-3">
-        <span data-count className="tabular-nums">
-          {number}
-        </span>{" "}
-        {words.join(" ")}
+      <h2 ref={heading} aria-label={title} className="titulo mb-3">
+        <Word>
+          <span data-count className="tabular-nums">{number}</span>
+        </Word>
+        {words.map((word) => [" ", <Word key={word}>{word}</Word>])}
       </h2>
-      <p className={`max-w-[44ch] ${BODY}`}>{text}</p>
+      <RiseText className={`max-w-[44ch] ${BODY}`}>{text}</RiseText>
     </>
   );
 }

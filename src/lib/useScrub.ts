@@ -1,9 +1,10 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { range } from "./math";
+import { isSmooth } from "./smoothScroll";
 import { watchVisible } from "./watchVisible";
 
-/** Qué tan rápido se alcanza al scroll. Lo suficiente para que la rueda del mouse no se vea a saltos. */
-const FOLLOW = 10;
+/** Qué tan rápido se alcanza al scroll, para que la rueda del mouse no se vea a saltos. Con Lenis ya viene suavizado. */
+const followRate = () => (isSmooth() ? 20 : 10);
 
 /** Avance de una sección más alta que la pantalla: 0 cuando llega arriba, 1 cuando se ve su final. */
 const pinned = ({ top, height }: DOMRect) => range(-top, 0, height - window.innerHeight);
@@ -38,7 +39,7 @@ export function useScrub(
       previous = now;
       if (goal === progress) return;
       if (progress < 0) progress = goal;
-      progress += (goal - progress) * (1 - Math.exp(-elapsed * FOLLOW));
+      progress += (goal - progress) * (1 - Math.exp(-elapsed * followRate()));
       if (Math.abs(goal - progress) < 0.0005) progress = goal;
       latest.current(progress);
     };

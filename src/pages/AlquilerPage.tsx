@@ -1,10 +1,11 @@
 import { useId, useState } from "react";
-import { Link } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
 import { CATEGORIES, EQUIPMENT, type Category, type Equipment } from "../data/equipment";
 import BlueprintImage from "../ui/BlueprintImage";
 import ContactCall from "../ui/ContactCall";
 import Photo from "../ui/Photo";
+import SiteLink from "../ui/SiteLink";
+import { RiseText, RiseTitle } from "../ui/Rise";
 
 export default function AlquilerPage() {
   const { equipment } = useLanguage().copy;
@@ -20,10 +21,8 @@ export default function AlquilerPage() {
           </div>
           <div data-line aria-hidden="true" className="tajo-linea" />
           <div className="tajo-texto">
-            <h1 className="titulo">{equipment.title}</h1>
-            <p className="cuerpo mt-3 max-w-[42ch] text-bruma">
-              {equipment.lead}
-            </p>
+            <RiseTitle as="h1" text={equipment.title} />
+            <RiseText className="mt-3 max-w-[42ch] text-bruma">{equipment.lead}</RiseText>
           </div>
         </div>
       </header>
@@ -88,12 +87,12 @@ function EquipmentCard({ kind, scale, name, capacity, text, specs, tipo, delay }
           </div>
         ))}
       </dl>
-      <Link
+      <SiteLink
         to={tipo ? `/consulta?tipo=${tipo}` : "/contacto"}
         className="mt-auto self-start py-1 font-[650] underline decoration-2 underline-offset-[0.35em] outline-none group-hover:decoration-4 after:absolute after:inset-0"
       >
         {tipo ? copy.equipment.order : copy.equipment.ask}
-      </Link>
+      </SiteLink>
     </article>
   );
 }

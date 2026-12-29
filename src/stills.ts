@@ -3,8 +3,6 @@ import "@fontsource-variable/archivo/wdth.css";
 import { LOGO_ACCENT, LOGO_BASE, LOGO_BLUE, LOGO_RED } from "./data/logo";
 import type { EquipmentKind } from "./scene/equipmentModels";
 import { drawEquipment } from "./scene/equipmentStill";
-import type { PlantMoment } from "./scene/plant";
-import { drawPlant } from "./scene/plantStill";
 import { createTankScene } from "./scene/TankScene";
 import { isCompact } from "./story/script";
 
@@ -16,7 +14,6 @@ const width = Number(params.get("w") ?? 1440);
 const height = Number(params.get("h") ?? 900);
 const equipment = params.get("equipment") as EquipmentKind | null;
 const progress = Number(params.get("p") ?? 0);
-const plant = params.get("plant") as PlantMoment | null;
 
 const canvas = document.createElement("canvas");
 canvas.style.width = `${width}px`;
@@ -39,7 +36,7 @@ async function drawStory() {
 function flatten(): HTMLCanvasElement {
   const flat = Object.assign(document.createElement("canvas"), { width, height });
   const c = flat.getContext("2d")!;
-  if (!equipment && !plant) {
+  if (!equipment) {
     c.fillStyle = progress > 0.9 ? NOCHE : PLANO;
     c.fillRect(0, 0, width, height);
   }
@@ -79,11 +76,6 @@ window.exportStill = (type, quality) => flatten().toDataURL(type, quality);
 async function run() {
   document.body.append(canvas);
   if (equipment) await drawEquipment(canvas, equipment, params.get("mode") === "line" ? "line" : "solid", width, height);
-  else if (plant) {
-    const at = (name: string, otherwise: number) => Number(params.get(name) ?? otherwise);
-    const view = { azimuth: at("a", 34), elevation: at("e", 27), distance: at("d", 136), x: at("x", 0), y: at("y", 0), z: at("z", 0), shiftX: at("sx", 0), shiftY: at("sy", 0) };
-    await drawPlant(canvas, plant, view, width, height);
-  }
   else await drawStory();
   document.body.dataset.ready = "1";
 }
