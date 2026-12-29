@@ -24,7 +24,7 @@ export default function ContactPage() {
             <Detail label={contact.place}>{contact.placeText}</Detail>
           </dl>
           <div className="border-t border-tiza/30 pt-8">
-            <h2 className="titulo text-[clamp(1.5rem,2.3vw,2.3rem)]">{contact.orderTitle}</h2>
+            <h2 className="subtitulo">{contact.orderTitle}</h2>
             <p className="mt-3 mb-3 max-w-[36ch] text-bruma">{contact.orderText}</p>
             <Link
               to="/consulta"
@@ -111,7 +111,7 @@ function ContactForm() {
 
   return (
     <form noValidate onSubmit={submit} className="space-y-6">
-      <h2 className="titulo mb-8 text-[clamp(1.7rem,3vw,3rem)]">{contact.formTitle}</h2>
+      <h2 className="titulo mb-8">{contact.formTitle}</h2>
       <Field label={contact.name} error={errorFor("name")}>
         <TextInput ref={name} value={data.name} onChange={set("name")} autoComplete="name" />
       </Field>

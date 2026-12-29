@@ -46,8 +46,8 @@ export default function ServicesPage() {
             </div>
             <div data-line aria-hidden="true" className="tajo-linea" />
             <div className="tajo-texto">
-              <h2 className="titulo text-[clamp(2rem,4.6vw,6rem)]">{title}</h2>
-              <p className="mt-[clamp(0.75rem,1.6vw,1.75rem)] mb-[clamp(0.5rem,1vw,1rem)] max-w-[40ch] text-[clamp(1rem,1.35vw,1.6rem)] leading-[1.45] text-bruma">
+              <h2 className="titulo">{title}</h2>
+              <p className="cuerpo mt-3 mb-2 max-w-[42ch] text-bruma">
                 {text}
               </p>
               <Link

@@ -1,4 +1,4 @@
-// Genera public/story, public/equipment y public/og.jpg a partir de la escena 3D.
+// Genera public/story, public/planta, public/equipment y public/og.jpg a partir de la escena 3D.
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,18 +10,17 @@ const PORT = 4176;
 const AT_ONCE = 4;
 
 const steps = { plano: 0, fabricacion: 0.3, pintura: 0.53, equipos: 0.79, flota: 1 };
-const plant = { planta: 0, arranque: 0.31, taller: 0.53, entrega: 0.75, naves: 1 };
-const kinds = ["pileta-agitacion", "pileta-acumulacion", "bomba", "cisterna-gasoil", "cisterna-agua", "tanque", "tablero", "estructura", "skid", "piping"];
+const moments = ["arranque", "taller", "entrega", "naves"];
+const kinds = ["pileta-agitacion", "pileta-acumulacion", "bomba", "cisterna-gasoil", "cisterna-agua", "tanque", "tablero", "estructura", "skid", "piping", "modulo"];
 
 const jobs = [
   ...Object.entries(steps).flatMap(([id, p]) => [
     { file: `story/${id}-wide.webp`, query: `p=${p}&w=1600&h=1000`, quality: 0.72 },
     { file: `story/${id}-tall.webp`, query: `p=${p}&w=750&h=1500`, quality: 0.72 },
   ]),
-  ...Object.entries(plant).flatMap(([id, p]) => [
-    { file: `story/${id}-wide.webp`, query: `scene=planta&p=${p}&w=1600&h=1000`, quality: 0.76 },
-    { file: `story/${id}-tall.webp`, query: `scene=planta&p=${p}&w=750&h=1500`, quality: 0.76 },
-  ]),
+  ...moments.map((id) => ({ file: `planta/${id}.webp`, query: `plant=${id}&w=1200&h=760&d=143&sy=.02`, quality: 0.8 })),
+  { file: "planta/portada-wide.webp", query: "plant=naves&w=2200&h=1080&a=-24&e=16&d=122&x=1.5&y=4&z=2", quality: 0.8 },
+  { file: "planta/portada-tall.webp", query: "plant=naves&w=1000&h=1100&a=66&e=34&d=226&z=2&sx=.02", quality: 0.8 },
   ...kinds.flatMap((kind) =>
     ["line", "solid"].map((mode) => ({
       file: `equipment/${kind}-${mode}.webp`,

@@ -13,7 +13,7 @@ export const es = {
       switchLang: "English",
     },
     footer: {
-      tagline: "Metalúrgica para la industria petrolera.",
+      tagline: "Servicio integral para el sector Oil\u00a0&\u00a0Gas.",
       place: "Parque Industrial Neuquén, Argentina",
       write: "Escribinos",
       explore: "Recorré el sitio",
@@ -23,7 +23,7 @@ export const es = {
     },
     call: {
       title: "¿Tenés un plano o una idea?",
-      text: "Contanos qué necesitás y te respondemos con una solución concreta.",
+      text: "Te damos una atención personalizada: contanos qué necesitás y desarrollamos la solución para tu proyecto.",
       button: "Hablemos de tu proyecto",
     },
     clients: "Empresas que trabajan con nosotros",
@@ -33,26 +33,26 @@ export const es = {
     steps: {
       plano: {
         title: "Si tenés un plano, lo fabricamos.",
-        text: "Metalúrgica, equipos y servicio para la industria petrolera de la Cuenca Neuquina. Desde 2013.",
+        text: "Somos una empresa de servicio integral para el sector Oil\u00a0&\u00a0Gas, en Neuquén. Desde 2013 aportamos nuestros conocimientos al crecimiento de cada cliente.",
       },
       fabricacion: {
         title: "Fabricación propia",
-        text: "Planta en el Parque Industrial Neuquén, con soldadores y procedimientos certificados. Diseño estándar o a medida, hasta 80 m³.",
+        text: "Piletas, cisternas, estructuras y piping, en medidas estándar o a medida. Cada equipo se construye según lo que pide el cliente y las normas de seguridad vigentes.",
         link: { label: "Ver fabricación", to: "/servicios/fabricacion" },
       },
       pintura: {
         title: "Arenado y pintura",
-        text: "Sacamos el óxido y los recubrimientos viejos, preparamos la superficie y aplicamos pintura anticorrosiva. En planta o en campo.",
+        text: "Preparamos la superficie y aplicamos pintura anticorrosiva para proteger cada equipo, en nuestra planta o en el lugar de trabajo.",
         link: { label: "Ver arenado y pintura", to: "/servicios/arenado" },
       },
       equipos: {
         title: "Alquiler y venta",
-        text: "Lista para salir: pileta de agitación de 70 m³, con tres motorreductores de 10 HP y tecnología SIPCO Houston.",
+        text: "Piletas, bombas y cisternas para la perforación y terminación de pozos. Como esta pileta de agitación de 70 m³, que mantiene el lodo homogéneo.",
         link: { label: "Ver equipos disponibles", to: "/servicios/alquiler" },
       },
       flota: {
         title: "17 piletas en 3 meses",
-        text: "Diseñadas, fabricadas y entregadas entre noviembre de 2025 y febrero de 2026.",
+        text: "Las diseñamos, fabricamos y entregamos entre noviembre de 2025 y febrero de 2026.",
       },
     },
     workshop: {
@@ -60,27 +60,27 @@ export const es = {
       steps: [
         {
           title: "Armamos.",
-          text: "El patín abajo, la chapa curvada arriba.",
+          text: "Montamos la chapa curvada sobre un patín de acero, que después permite trasladar el equipo.",
           alt: "Chapa de acero curvada en forma de U, apoyada sobre el patín de una pileta en construcción.",
         },
         {
           title: "Soldamos.",
-          text: "Costura por costura, en nuestra planta.",
+          text: "Unimos las chapas en nuestra planta. También soldamos en el lugar de trabajo.",
           alt: "Un soldador con máscara y campera de cuero une dos chapas de una pileta.",
         },
         {
           title: "Pintamos.",
-          text: "Primero se arena, después se pinta. Todo en el mismo lugar.",
+          text: "Arenamos la superficie y aplicamos la pintura que protege al equipo de la corrosión.",
           alt: "Pileta de desfogue recién pintada de blanco, dentro del taller.",
         },
         {
           title: "Terminamos.",
-          text: "Escalera, barandas y patín. Queda lista para trabajar.",
+          text: "Sumamos la escalera y las barandas, para un acceso seguro. Queda lista para operar.",
           alt: "La pileta de desfogue terminada, con barandas amarillas y patín negro.",
         },
         {
           title: "Entregamos.",
-          text: "Cisterna y bombas, arriba del camión.",
+          text: "El equipo sale listo para la operación: en este viaje, dos bombas y una cisterna.",
           alt: "Camión rojo cargado con dos bombas centrífugas azules y una cisterna de gasoil blanca.",
         },
       ],
@@ -88,15 +88,15 @@ export const es = {
     growth: {
       title: "Seguimos creciendo.",
       places: "Hoy estamos en Neuquén capital, Centenario y Añelo.",
-      start: { title: "Arranca Rolcka", text: "En Neuquén, para la industria petrolera." },
+      start: { title: "Arranca Rolcka", text: "En Neuquén, con servicios para el sector Oil\u00a0&\u00a0Gas." },
       workshop: {
         title: "Metalúrgica propia",
-        text: "Compramos una metalúrgica en Neuquén y empezamos a fabricar nuestros equipos. Ese mismo año cerramos el acuerdo con SIPCO, de Houston, por los motorreductores.",
+        text: "Compramos una metalúrgica en Neuquén y empezamos a fabricar nuestros equipos. Ese mismo año acordamos con SIPCO, de Houston, la incorporación de sus motorreductores.",
         alt: "Dos piletas de desfogue terminadas dentro del taller de Rolcka.",
       },
       sheds: {
         title: "RC estructuras",
-        text: "Nuestra nueva unidad de negocios hace naves industriales llave en mano: ingeniería, fabricación y montaje. También galpones modulares, desplegables y desmontables.",
+        text: "Nuestra nueva unidad de negocios desarrolla naves industriales llave en mano, con ingeniería, fabricación y montaje. También galpones modulares, desplegables y desmontables.",
         cta: "Consultar por una nave",
       },
     },
@@ -108,29 +108,29 @@ export const es = {
   },
   services: {
     title: "Del plano a la operación.",
-    lead: "Diseñamos, fabricamos, arenamos, pintamos y alquilamos equipos para la industria petrolera. Un solo proveedor, de punta a punta.",
+    lead: "Nuestros servicios tienen un propósito común: cumplir con lo que necesita cada cliente, con atención personalizada y equipos construidos bajo las normas de seguridad vigentes.",
     items: [
       {
         title: "Fabricación",
-        text: "Piletas, cisternas, tanques, tráilers y módulos a medida, con metalúrgica propia y control de calidad interno.",
+        text: "Desarrollamos piletas, cisternas, tanques, tráilers y módulos habitacionales, en medidas estándar o a medida de cada proyecto.",
         link: "Ver fabricación",
         alt: "Una pileta recién soldada, todavía con la chapa de acero a la vista, dentro del taller.",
       },
       {
         title: "Piping y estructuras",
-        text: "Estructuras metálicas, skids y piping con ingeniería propia, según las especificaciones de cada obra.",
+        text: "Tuberías para transportar lodos, petróleo, gas y otros fluidos. Estructuras que dan soporte y acceso a los equipos.",
         link: "Ver piping y estructuras",
         alt: "Un manifold blanco con dos válvulas mariposa azules, recién terminado.",
       },
       {
         title: "Arenado y pintura",
-        text: "Preparación de superficies y pintura anticorrosiva para piezas y equipos. En planta o en campo.",
+        text: "Preparamos las superficies y aplicamos pintura anticorrosiva para proteger piezas y equipos, en planta o en el lugar de trabajo.",
         link: "Ver arenado y pintura",
         alt: "Un operario con casco de aire asistido arena el interior de una pileta.",
       },
       {
         title: "Alquiler y venta",
-        text: "Piletas, bombas centrífugas, cisternas y tanques para perforación, terminación y flowback.",
+        text: "Piletas, bombas centrífugas, cisternas y tanques para almacenar y transferir fluidos en la perforación y terminación de pozos.",
         link: "Ver equipos disponibles",
         alt: "Pasarela de dos piletas de agitación, con sus motores y barandas amarillas.",
       },
@@ -138,73 +138,101 @@ export const es = {
   },
   fabrication: {
     title: "Fabricación propia.",
-    lead: "Trabajamos con estándares propios o con tu plano. Soldadores certificados y procedimientos homologados para cada proceso, en nuestra planta del Parque Industrial Neuquén.",
+    lead: "Desarrollamos equipos de alta calidad para las necesidades específicas de cada cliente, construidos bajo rigurosos estándares y las normas de seguridad vigentes.",
+    tanks: {
+      title: "Piletas",
+      text: "Equipos para almacenar y tratar fluidos en la perforación y terminación de pozos petroleros.",
+      alt: "Pileta de desfogue terminada en el taller, blanca, con barandas amarillas y patín negro.",
+      kinds: [
+        {
+          title: "Acumulación de agua y lodo",
+          text: "Contienen el agua y el lodo que se producen durante la operación. Son parte esencial del sistema de separación y tratamiento de fluidos.",
+        },
+        {
+          title: "Agitación de lodos",
+          text: "Agitan y mezclan el lodo para mantener las partículas sólidas en suspensión. Así queda homogéneo y es más fácil de procesar.",
+        },
+        {
+          title: "Desfogue",
+          text: "Reciben los efluentes que se generan en la operación. Pueden incluir sistemas de control y tratamiento, para cumplir con las normas ambientales.",
+        },
+        {
+          title: "Con zaranda",
+          text: "Suman una zaranda que separa las partículas sólidas del fluido, para que lo que se descarga esté libre de impurezas.",
+        },
+        {
+          title: "Ensayo",
+          text: "Son un espacio controlado para hacer pruebas con distintos fluidos y procesos, medir el rendimiento de un equipo o evaluar nuevas tecnologías.",
+        },
+      ],
+      sizes: "Medidas estándar o a medida, de 40 a 80 m³.",
+    },
     groups: [
       {
-        title: "Piletas",
-        text: "Acumulación, agitación de lodo, desfogue y piletas con zaranda.",
-        specs: ["Con o sin zaranda incorporada", "Capacidades hasta 80 m³", "Diseño estándar o a medida"],
-      },
-      {
         title: "Cisternas y tanques",
-        text: "Para gasoil y agua, con certificación de estanqueidad.",
-        specs: ["Capacidad hasta 36.000 litros", "Batea de contención incluida", "Bomba y medidor opcionales"],
+        text: "Almacenan y transportan de forma segura gasoil, petróleo y agua. Se construyen con materiales resistentes y las características que pide cada producto.",
+        specs: ["De 900 litros a 40 m³", "Con batea de contención, bomba surtidora y caudalímetro"],
       },
       {
         title: "Estructuras y plataformas",
-        text: "Soportes industriales y accesos seguros para trabajo en altura.",
-        specs: ["Acero estructural certificado", "Soportes y bastidores industriales", "Fabricación conforme a plano"],
+        text: "Dan soporte y acceso a los equipos en instalaciones de procesamiento, perforación y otras operaciones de petróleo y gas.",
+        specs: ["Plataformas con escaleras y barandas", "Skids para montar equipos"],
       },
       {
-        title: "Piping industrial",
-        text: "Tuberías para transporte de fluidos y lodos de perforación.",
-        specs: ["Prefabricados y manifolds", "Instalación en campo y planta", "Procedimientos certificados"],
+        title: "Piping",
+        text: "Sistemas de tuberías para transportar lodos, petróleo, gas natural y otros líquidos o gases industriales.",
+        specs: ["Diseño, fabricación, instalación y reparación", "Prefabricados y manifolds"],
+      },
+      {
+        title: "Tráilers y módulos habitacionales",
+        text: "Son estructuras móviles que resuelven oficinas, dormitorios o instalaciones temporales en sitios remotos.",
+        specs: ["Medidas estándar o a medida", "Listos para trasladar"],
       },
     ],
     caseTitle: "17 piletas en 3 meses",
     caseText:
-      "Diseñadas y fabricadas en planta propia. Entregadas en plazo, entre noviembre de 2025 y febrero de 2026, para operaciones de perforación y terminación en la Cuenca Neuquina.",
+      "Diseñadas y fabricadas en nuestra planta de Neuquén, y entregadas entre noviembre de 2025 y febrero de 2026.",
   },
   piping: {
     title: "Piping y estructuras.",
-    lead: "Estructuras metálicas, skids y piping con ingeniería propia, para instalaciones que se montan rápido y aguantan el trabajo de campo.",
+    lead: "Tuberías, estructuras y skids para instalaciones de procesamiento, perforación y otras operaciones de petróleo y gas.",
     items: [
       {
         title: "Estructuras y plataformas",
-        text: "Soporte de equipos, accesos seguros y trabajo en altura. Fabricación a medida según los requerimientos de campo.",
+        text: "Dan soporte y acceso a los equipos en distintos entornos industriales. Las fabricamos en medidas estándar o a medida.",
       },
       {
         title: "Skids",
-        text: "Plataformas para montar equipos mecánicos, eléctricos e instrumentación. Se instalan y se desmontan rápido.",
+        text: "Son plataformas modulares, fáciles de transportar, para montar componentes mecánicos, eléctricos e instrumentación. Permiten instalar y desinstalar equipos con rapidez. También hacemos skids de gas lift, para inyectar gas en el pozo y facilitar la producción.",
       },
       {
         title: "Piping industrial",
-        text: "Tuberías para fluidos y lodos de perforación. Prefabricados, manifolds y conexiones según las especificaciones de obra.",
+        text: "Son sistemas de tuberías para transportar lodos, petróleo, gas natural y otros líquidos o gases industriales. Nos ocupamos del diseño, la fabricación, la instalación y la reparación.",
       },
     ],
   },
   blasting: {
     title: "Arenado y pintura.",
-    lead: "Tratamiento de superficies para piezas y equipos de la industria petrolera, en nuestra planta o en el campo.",
+    lead: "Preparamos y protegemos las superficies de piezas y equipos de la industria petrolera, en nuestra planta o en el lugar de trabajo.",
     imageAlt: "Una pileta a mitad del proceso: a la izquierda ya pintada de blanco, a la derecha con el metal arenado.",
     items: [
       {
         title: "Arenado industrial",
-        text: "Limpieza abrasiva que saca óxido, escamas y recubrimientos anteriores, y deja la superficie lista para pintar.",
+        text: "Es una limpieza abrasiva que retira el óxido, las escamas y los recubrimientos anteriores. Deja la superficie en condiciones de recibir la pintura.",
       },
       {
         title: "Pintura anticorrosiva",
-        text: "Recubrimientos para ambientes agresivos, pensados para proteger a largo plazo.",
+        text: "Aplicamos recubrimientos que protegen el metal de la corrosión en ambientes agresivos, para que el equipo dure más.",
       },
       {
         title: "Equipos de campo",
-        text: "Piletas, cisternas, estructuras, tanques y componentes metálicos del sector.",
+        text: "Trabajamos sobre piletas, cisternas, tanques, estructuras y otros componentes metálicos del sector.",
       },
     ],
   },
   equipment: {
     title: "Equipos para alquiler y venta.",
-    lead: "Flota propia en la Cuenca Neuquina. Elegí un equipo y consultanos disponibilidad.",
+    lead: "Para almacenar, mezclar y transferir fluidos en la perforación y terminación de pozos petroleros.",
     filterLabel: "Filtrar equipos",
     all: "Todos",
     categories: {
@@ -225,23 +253,40 @@ export const es = {
     storyLabel: "Cómo creció Rolcka",
     opening: {
       title: ["Así venimos", "creciendo."],
-      text: "Rolcka, metalúrgica de Neuquén para la industria petrolera.",
+      text: "Somos un equipo de profesionales especialistas, comprometidos con el desarrollo industrial, social y ambiental del sector Oil\u00a0&\u00a0Gas.",
     },
-    steps: {
-      arranque: { mark: "2013", title: "Arrancamos", text: "Con equipos para la industria petrolera." },
+    plantAlt: "Maqueta de una planta: el taller de Rolcka, una nave más grande de techo rojo y 17 piletas en fila.",
+    moments: {
+      arranque: {
+        mark: "2013",
+        title: "Arrancamos",
+        text: "Nace Rolcka en Neuquén, con servicios y equipos para el sector Oil\u00a0&\u00a0Gas.",
+        alt: "La placa de la maqueta casi vacía, con los primeros equipos: dos bombas, una cisterna y un tanque.",
+      },
       taller: {
         mark: "2023",
         title: "Taller propio",
-        text: "Compramos una metalúrgica y empezamos a fabricar nuestros propios equipos.",
+        text: "Incorporamos una metalúrgica y empezamos a desarrollar nuestros propios equipos, según lo que necesita cada cliente.",
+        alt: "La misma maqueta, ahora con el galpón del taller y una pileta en construcción adentro.",
       },
-      entrega: { mark: "17", title: "piletas en 3 meses", text: "Entre noviembre de 2025 y febrero de 2026." },
-      naves: { mark: "2026", title: "RC estructuras", text: "Una unidad nueva, para hacer naves industriales." },
+      entrega: {
+        mark: "17",
+        title: "piletas en 3 meses",
+        text: "Diseñadas, fabricadas y entregadas entre noviembre de 2025 y febrero de 2026.",
+        alt: "La maqueta con 17 piletas terminadas, en fila frente al taller.",
+      },
+      naves: {
+        mark: "2026",
+        title: "RC estructuras",
+        text: "Sumamos una unidad de negocios que desarrolla naves industriales llave en mano: ingeniería, fabricación y montaje.",
+        alt: "La maqueta completa, con una segunda nave más grande, de techo rojo.",
+      },
     },
     missionTitle: "Misión",
     mission:
-      "Que cada cliente quede satisfecho, de manera eficiente y eficaz, con un impacto positivo en lo económico, social y ambiental.",
+      "Como empresa de servicio integral del sector Oil\u00a0&\u00a0Gas, buscamos la satisfacción de cada cliente de manera eficiente y eficaz, con un impacto positivo en lo económico, social y ambiental.",
     visionTitle: "Visión",
-    vision: "Ser líderes en el sector con una solución integral, en el país y en el mundo.",
+    vision: "Ser líderes en el sector Oil\u00a0&\u00a0Gas, con una solución integral a nivel nacional e internacional.",
     valuesTitle: "Nuestros valores",
     values: [
       "Compromiso",
@@ -270,7 +315,7 @@ export const es = {
   },
   contact: {
     title: "Hablemos.",
-    lead: "Contanos qué equipo, capacidad o proyecto tenés en mente. También podés venir a la planta: coordinamos la visita.",
+    lead: "Contanos qué equipo o proyecto tenés en mente y te damos una atención personalizada. También podés visitar nuestra planta: coordinamos el día.",
     formTitle: "Escribinos",
     name: "Nombre",
     email: "Email",
@@ -292,7 +337,7 @@ export const es = {
     phone: "Teléfono y WhatsApp",
     mail: "Email",
     place: "Planta",
-    placeText: "Parque Industrial Neuquén (PIN), Neuquén, Argentina",
+    placeText: "Lote 11, Manzana 2A, Parque Industrial Neuquén, Argentina",
     orderTitle: "¿Ya sabés qué equipo querés?",
     orderText: "Armá el pedido con capacidad, conexiones y accesorios.",
     orderButton: "Pedir un equipo",
@@ -303,7 +348,7 @@ export const es = {
   },
   links: {
     title: "Rolcka",
-    lead: "Metalúrgica para la industria petrolera, en Neuquén.",
+    lead: "Servicio integral para el sector Oil\u00a0&\u00a0Gas, en Neuquén.",
     site: "Sitio web",
     whatsapp: "WhatsApp",
     email: "Email",

@@ -47,6 +47,9 @@
   }
 }
 
+/* Celular acostado: hay ancho, pero no alto. */
+@custom-variant acostado (@media (orientation: landscape) and (max-height: 560px));
+
 /* En las páginas que abren con fondo claro, el menú se escribe en azul mientras está sobre ese fondo. */
 @custom-variant sobre-claro (body:has([data-light]) &);
 
@@ -82,13 +85,30 @@
   }
 }
 
-/* La misma letra ancha del logo. */
+/*
+ * Tres tamaños para todo el sitio: título, subtítulo y texto. El tamaño va acá y no en cada página,
+ * así todos los títulos miden lo mismo.
+ */
 @utility titulo {
+  font-size: clamp(1.75rem, 2.9vw, 3rem);
+  /* La misma letra ancha del logo. */
   font-stretch: 125%;
-  font-weight: 740;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   text-wrap: balance;
+}
+@utility subtitulo {
+  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+  font-stretch: 112%;
+  font-weight: 680;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility cuerpo {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.5;
 }
 
 /* Cuadrícula de papel de plano, para fondos. Se pierde hacia abajo. */

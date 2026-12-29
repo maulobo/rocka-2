@@ -15,7 +15,7 @@ export const en: Copy = {
       switchLang: "Español",
     },
     footer: {
-      tagline: "Metalwork for the oil industry.",
+      tagline: "Complete service for the oil and gas sector.",
       place: "Neuquén Industrial Park, Argentina",
       write: "Get in touch",
       explore: "Explore the site",
@@ -25,7 +25,7 @@ export const en: Copy = {
     },
     call: {
       title: "Got a drawing or an idea?",
-      text: "Tell us what you need and we'll come back with a concrete solution.",
+      text: "We give every client personal attention: tell us what you need and we will develop the solution for your project.",
       button: "Let's talk about your project",
     },
     clients: "Companies that work with us",
@@ -35,21 +35,21 @@ export const en: Copy = {
     steps: {
       plano: {
         title: "If you have a drawing, we build it.",
-        text: "Metalwork, equipment and services for the oil industry in the Neuquén Basin. Since 2013.",
+        text: "We are a complete service company for the oil and gas sector, in Neuquén. Since 2013 we have put our knowledge into every client's growth.",
       },
       fabricacion: {
         title: "Built in our own plant",
-        text: "At the Neuquén Industrial Park, with certified welders and procedures. Standard or custom designs, up to 80 m³.",
+        text: "Tanks, cisterns, structures and piping, in standard or custom sizes. Every unit is built to what the client asks for and to current safety regulations.",
         link: { label: "See fabrication", to: "/servicios/fabricacion" },
       },
       pintura: {
         title: "Blasting and painting",
-        text: "We strip rust and old coatings, prepare the surface and apply anti-corrosion paint. At our plant or on site.",
+        text: "We prepare the surface and apply anti-corrosion paint to protect every unit, at our plant or at your work site.",
         link: { label: "See blasting and painting", to: "/servicios/arenado" },
       },
       equipos: {
         title: "Rental and sales",
-        text: "Ready to go: a 70 m³ agitation tank with three 10 HP gearmotors and SIPCO Houston technology.",
+        text: "Tanks, pumps and cisterns for drilling and completing wells. Like this 70 m³ agitation tank, which keeps the mud homogeneous.",
         link: { label: "See available equipment", to: "/servicios/alquiler" },
       },
       flota: {
@@ -62,27 +62,27 @@ export const en: Copy = {
       steps: [
         {
           title: "We assemble.",
-          text: "Skid at the bottom, curved plate on top.",
+          text: "We mount the curved plate on a steel skid, which later lets the unit be moved.",
           alt: "Steel plate curved into a U shape, resting on the skid of a tank under construction.",
         },
         {
           title: "We weld.",
-          text: "Seam by seam, in our own plant.",
+          text: "We join the plates at our plant. We also weld at your work site.",
           alt: "A welder in a mask and leather jacket joins two plates of a tank.",
         },
         {
           title: "We paint.",
-          text: "Blasting first, then paint. All in the same place.",
+          text: "We blast the surface and apply the paint that protects the unit from corrosion.",
           alt: "A blowdown tank, freshly painted white, inside the workshop.",
         },
         {
           title: "We finish.",
-          text: "Ladder, handrails and skid. Ready to work.",
+          text: "We add the stairs and handrails, for safe access. It is ready to operate.",
           alt: "The finished blowdown tank, with yellow handrails and a black skid.",
         },
         {
           title: "We deliver.",
-          text: "Diesel cistern and pumps, loaded on the truck.",
+          text: "The equipment leaves ready to operate: on this trip, two pumps and a cistern.",
           alt: "Red truck loaded with two blue centrifugal pumps and a white diesel cistern.",
         },
       ],
@@ -90,7 +90,7 @@ export const en: Copy = {
     growth: {
       title: "We keep growing.",
       places: "Today we are in Neuquén city, Centenario and Añelo.",
-      start: { title: "Rolcka starts out", text: "In Neuquén, serving the oil industry." },
+      start: { title: "Rolcka starts out", text: "In Neuquén, with services for the oil and gas sector." },
       workshop: {
         title: "Our own metal shop",
         text: "We bought a metal shop in Neuquén and started building our own equipment. That same year we closed the agreement with SIPCO, from Houston, for the gearmotors.",
@@ -110,29 +110,29 @@ export const en: Copy = {
   },
   services: {
     title: "From drawing to operation.",
-    lead: "We design, build, blast, paint and rent out equipment for the oil industry. A single supplier, end to end.",
+    lead: "Our services share one purpose: meeting what each client needs, with personal attention and equipment built to current safety regulations.",
     items: [
       {
         title: "Fabrication",
-        text: "Custom tanks, cisterns, trailers and modules, built in our own workshop with in-house quality control.",
+        text: "We develop tanks, cisterns, trailers and living modules, in standard sizes or custom built for each project.",
         link: "See fabrication",
         alt: "A freshly welded tank inside the workshop, its bare steel plate still showing.",
       },
       {
         title: "Piping and structures",
-        text: "Metal structures, skids and piping engineered in-house to each job's specifications.",
+        text: "Pipework to carry mud, oil, gas and other fluids. Structures that provide support and access to equipment.",
         link: "See piping and structures",
         alt: "A white manifold with two blue butterfly valves, just finished.",
       },
       {
         title: "Blasting and painting",
-        text: "Surface preparation and anti-corrosion painting for parts and equipment. At our plant or on site.",
+        text: "We prepare surfaces and apply anti-corrosion paint to protect parts and equipment, at our plant or at your work site.",
         link: "See blasting and painting",
         alt: "An operator in an air-fed blasting helmet blasts the inside of a tank.",
       },
       {
         title: "Rental and sales",
-        text: "Tanks, centrifugal pumps and cisterns for drilling, completion and flowback.",
+        text: "Tanks, centrifugal pumps and cisterns to store and transfer fluids while wells are drilled and completed.",
         link: "See available equipment",
         alt: "Walkway on top of two agitation tanks, with their motors and yellow handrails.",
       },
@@ -140,73 +140,101 @@ export const en: Copy = {
   },
   fabrication: {
     title: "Built in-house.",
-    lead: "We work to our own standards or to your drawing. Certified welders and approved procedures for every process, at our plant in the Neuquén Industrial Park.",
+    lead: "We develop high-quality equipment for each client's specific needs, built to rigorous standards and current safety regulations.",
+    tanks: {
+      title: "Process tanks",
+      text: "Equipment to store and treat fluids while oil wells are drilled and completed.",
+      alt: "Finished blowdown tank in the workshop, white, with yellow handrails and a black skid.",
+      kinds: [
+        {
+          title: "Water and mud accumulation",
+          text: "They hold the water and mud produced during the operation. They are an essential part of the fluid separation and treatment system.",
+        },
+        {
+          title: "Mud agitation",
+          text: "They stir and mix the mud to keep solid particles in suspension, so it stays homogeneous and is easier to process.",
+        },
+        {
+          title: "Blowdown",
+          text: "They receive the effluents generated by the operation. They can include control and treatment systems to meet environmental regulations.",
+        },
+        {
+          title: "With shaker",
+          text: "A built-in shaker separates solid particles from the fluid, so that what is discharged is free of impurities.",
+        },
+        {
+          title: "Test tanks",
+          text: "They are a controlled space to run tests with different fluids and processes, measure how a unit performs or evaluate new technologies.",
+        },
+      ],
+      sizes: "Standard or custom sizes, from 40 to 80 m³.",
+    },
     groups: [
       {
-        title: "Process tanks",
-        text: "Accumulation, mud agitation, flare and shaker tanks.",
-        specs: ["With or without built-in shaker", "Up to 80 m³", "Standard or custom design"],
-      },
-      {
         title: "Cisterns and storage tanks",
-        text: "For fuel and water, with leak-tightness certification.",
-        specs: ["Up to 36,000 litres", "Containment bund included", "Optional pump and meter"],
+        text: "They store and transport diesel, oil and water safely. They are built with resistant materials and the features each product calls for.",
+        specs: ["From 900 litres to 40 m³", "With containment bund, dispensing pump and flow meter"],
       },
       {
         title: "Structures and platforms",
-        text: "Industrial supports and safe access for work at height.",
-        specs: ["Certified structural steel", "Industrial supports and frames", "Built to drawing"],
+        text: "They provide support and access to equipment in processing facilities, drilling and other oil and gas operations.",
+        specs: ["Platforms with stairs and handrails", "Skids to mount equipment"],
       },
       {
-        title: "Industrial piping",
-        text: "Pipework for fluids and drilling mud.",
-        specs: ["Prefabricated spools and manifolds", "Field and plant installation", "Certified procedures"],
+        title: "Pipework",
+        text: "Piping systems to carry mud, oil, natural gas and other industrial liquids or gases.",
+        specs: ["Design, fabrication, installation and repair", "Prefabricated spools and manifolds"],
+      },
+      {
+        title: "Trailers and living modules",
+        text: "They are mobile structures that serve as offices, sleeping quarters or temporary facilities at remote sites.",
+        specs: ["Standard or custom sizes", "Ready to be moved"],
       },
     ],
     caseTitle: "17 tanks in 3 months",
     caseText:
-      "Designed and built at our own plant. Delivered on schedule, between November 2025 and February 2026, for drilling and completion operations in the Neuquén Basin.",
+      "Designed and built at our plant in Neuquén, and delivered between November 2025 and February 2026.",
   },
   piping: {
     title: "Piping and structures.",
-    lead: "Metal structures, skids and piping engineered in-house, for installations that go up fast and stand up to field work.",
+    lead: "Pipework, structures and skids for processing facilities, drilling and other oil and gas operations.",
     items: [
       {
         title: "Structures and platforms",
-        text: "Equipment support, safe access and work at height. Custom built to field requirements.",
+        text: "They provide support and access to equipment in different industrial settings. We build them in standard or custom sizes.",
       },
       {
         title: "Equipment skids",
-        text: "Platforms for mechanical, electrical and instrumentation equipment. Quick to install and remove.",
+        text: "They are modular platforms, easy to transport, to mount mechanical, electrical and instrumentation components. Units can be installed and removed quickly. We also build gas lift skids, which inject gas into the well to help it produce.",
       },
       {
         title: "Industrial piping",
-        text: "Pipework for fluids and drilling mud. Prefabricated spools, manifolds and connections to job specifications.",
+        text: "They are piping systems to carry mud, oil, natural gas and other industrial liquids or gases. We take care of design, fabrication, installation and repair.",
       },
     ],
   },
   blasting: {
     title: "Blasting and painting.",
-    lead: "Surface treatment for oil industry parts and equipment, at our plant or in the field.",
+    lead: "We prepare and protect the surfaces of oil industry parts and equipment, at our plant or at your work site.",
     imageAlt: "A tank halfway through the process: painted white on the left, blasted bare metal on the right.",
     items: [
       {
         title: "Industrial blasting",
-        text: "Abrasive cleaning that removes rust, scale and old coatings, leaving the surface ready to paint.",
+        text: "An abrasive cleaning process that removes rust, scale and old coatings. It leaves the surface ready to take the paint.",
       },
       {
         title: "Anti-corrosion painting",
-        text: "Coatings for aggressive environments, meant to protect for the long term.",
+        text: "We apply coatings that protect the metal from corrosion in aggressive environments, so the equipment lasts longer.",
       },
       {
         title: "Field equipment",
-        text: "Tanks, cisterns, structures and metal components for the sector.",
+        text: "We work on process tanks, cisterns, storage tanks, structures and other metal components for the sector.",
       },
     ],
   },
   equipment: {
     title: "Equipment for rent and sale.",
-    lead: "Our own fleet in the Neuquén Basin. Pick a unit and ask us about availability.",
+    lead: "To store, mix and transfer fluids while oil wells are drilled and completed.",
     filterLabel: "Filter equipment",
     all: "All",
     categories: {
@@ -227,23 +255,40 @@ export const en: Copy = {
     storyLabel: "How Rolcka grew",
     opening: {
       title: ["This is how", "we grow."],
-      text: "Rolcka, metalworkers from Neuquén for the oil industry.",
+      text: "We are a team of specialist professionals, committed to the industrial, social and environmental development of the oil and gas sector.",
     },
-    steps: {
-      arranque: { mark: "2013", title: "We started", text: "With equipment for the oil industry." },
+    plantAlt: "Scale model of a plant: the Rolcka workshop, a larger shed with a red roof and 17 tanks in a row.",
+    moments: {
+      arranque: {
+        mark: "2013",
+        title: "We started",
+        text: "Rolcka is founded in Neuquén, with services and equipment for the oil and gas sector.",
+        alt: "The model's base almost empty, with the first equipment: two pumps, a cistern and a tank.",
+      },
       taller: {
         mark: "2023",
         title: "Our own workshop",
-        text: "We bought a metal shop and began building our own equipment.",
+        text: "We took over a metal shop and began developing our own equipment, around what each client needs.",
+        alt: "The same model, now with the workshop shed and a tank being built inside.",
       },
-      entrega: { mark: "17", title: "tanks in 3 months", text: "Between November 2025 and February 2026." },
-      naves: { mark: "2026", title: "RC estructuras", text: "A new unit, to build industrial sheds." },
+      entrega: {
+        mark: "17",
+        title: "tanks in 3 months",
+        text: "Designed, built and delivered between November 2025 and February 2026.",
+        alt: "The model with 17 finished tanks, lined up in front of the workshop.",
+      },
+      naves: {
+        mark: "2026",
+        title: "RC estructuras",
+        text: "We added a business unit that develops turnkey industrial buildings: engineering, fabrication and assembly.",
+        alt: "The complete model, with a second, larger shed with a red roof.",
+      },
     },
     missionTitle: "Mission",
     mission:
-      "To leave every client satisfied, efficiently and effectively, with a positive economic, social and environmental impact.",
+      "As a complete service company for the oil and gas sector, we work for the satisfaction of every client, efficiently and effectively, with a positive economic, social and environmental impact.",
     visionTitle: "Vision",
-    vision: "To lead the sector with a complete solution, at home and abroad.",
+    vision: "To lead the oil and gas sector with a complete solution, nationally and internationally.",
     valuesTitle: "Our values",
     values: [
       "Commitment",
@@ -272,7 +317,7 @@ export const en: Copy = {
   },
   contact: {
     title: "Let's talk.",
-    lead: "Tell us what equipment, capacity or project you have in mind. You can also visit the plant: we'll arrange it.",
+    lead: "Tell us what equipment or project you have in mind and we will give it personal attention. You can also visit our plant: we'll arrange the day.",
     formTitle: "Write to us",
     name: "Name",
     email: "Email address",
@@ -294,7 +339,7 @@ export const en: Copy = {
     phone: "Phone and WhatsApp",
     mail: "Email",
     place: "Plant",
-    placeText: "Neuquén Industrial Park (PIN), Neuquén, Argentina",
+    placeText: "Lot 11, Block 2A, Neuquén Industrial Park, Argentina",
     orderTitle: "Already know which unit you want?",
     orderText: "Build your request with capacity, connections and accessories.",
     orderButton: "Request equipment",
@@ -305,7 +350,7 @@ export const en: Copy = {
   },
   links: {
     title: "Rolcka",
-    lead: "Metalwork for the oil industry, in Neuquén.",
+    lead: "Complete service for the oil and gas sector, in Neuquén.",
     site: "Website",
     whatsapp: "WhatsApp",
     email: "Email",

@@ -17,7 +17,7 @@ export default function PipingPage() {
           <li key={title} className="group grid items-center gap-x-8 sm:max-lg:grid-cols-2">
             <BlueprintImage kind={DRAWINGS[i]} />
             <div className="lg:self-start">
-              <h2 className="titulo mt-4 text-[clamp(1.6rem,2.3vw,2.4rem)]">{title}</h2>
+              <h2 className="subtitulo mt-4">{title}</h2>
               <p className="mt-3 max-w-[42ch] text-bruma">{text}</p>
             </div>
           </li>

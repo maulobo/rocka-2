@@ -3,7 +3,7 @@ import { useLanguage } from "../context/useLanguage";
 import type { StoryTextProps } from "./StoryStage";
 import type { StepId } from "./timeline";
 
-const BODY = "text-[clamp(1rem,1.3vw,1.3rem)] leading-[1.45] text-bruma";
+const BODY = "cuerpo text-bruma";
 
 /** Dónde se apoya cada texto dentro de una pantalla. La portada ocupa la pantalla entera. */
 const PLACE: Record<StepId, string> = {
@@ -25,7 +25,7 @@ export default function StepText({ id, ref, className = "" }: StoryTextProps<Ste
       {id === "flota" && <Fleet {...steps.flota} />}
       {id !== "plano" && id !== "flota" && (
         <>
-          <h2 className="titulo mb-4 text-[clamp(1.9rem,3.7vw,4rem)]">{steps[id].title}</h2>
+          <h2 className="titulo mb-3">{steps[id].title}</h2>
           <p className={`max-w-[38ch] ${BODY}`}>{steps[id].text}</p>
           <Link
             to={steps[id].link.to}
@@ -42,14 +42,12 @@ export default function StepText({ id, ref, className = "" }: StoryTextProps<Ste
 function Opening({ title, text }: { title: string; text: string }) {
   const [first, second] = title.split(/, /);
   return (
-    <>
-      <h1 className="titulo absolute bottom-[clamp(6rem,13svh,9rem)] left-margen text-[clamp(2rem,8.7vw,4.1rem)] md:bottom-[clamp(2.5rem,5svh,4rem)] md:text-[clamp(2rem,6.5vw,7.4rem)]">
+    <div className="absolute bottom-[clamp(5.5rem,13svh,9rem)] left-margen pr-margen md:bottom-[clamp(2.5rem,7svh,5rem)]">
+      <h1 className="titulo">
         <span className="block">{first},</span> <span className="block">{second}</span>
       </h1>
-      <p className="absolute top-[13svh] left-margen max-w-[36ch] pr-margen text-[clamp(1rem,1.25vw,1.25rem)] text-bruma md:top-[19svh]">
-        {text}
-      </p>
-    </>
+      <p className={`mt-3 max-w-[46ch] ${BODY}`}>{text}</p>
+    </div>
   );
 }
 
@@ -58,7 +56,7 @@ function Fleet({ title, text }: { title: string; text: string }) {
   return (
     <>
       {/* El lector de pantalla recibe siempre la cifra final, no la cuenta. */}
-      <h2 aria-label={title} className="titulo mb-3 text-[clamp(2rem,5.6vw,6.2rem)]">
+      <h2 aria-label={title} className="titulo mb-3">
         <span data-count className="tabular-nums">
           {number}
         </span>{" "}

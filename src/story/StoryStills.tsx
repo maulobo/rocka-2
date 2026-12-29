@@ -7,12 +7,12 @@ import type { StoryProps } from "./StoryStage";
  */
 export type Resume<Id extends string = string> = { step: Id } | { bottom: number } | null;
 
-type Props<Id extends string> = Pick<StoryProps<Id>, "label" | "steps" | "Text" | "background" | "light"> & {
+type Props<Id extends string> = Pick<StoryProps<Id>, "label" | "steps" | "Text" | "background"> & {
   resume: Resume<Id>;
 };
 
 /** La misma historia en imágenes, una por paso y sin movimiento. */
-export default function StoryStills<Id extends string>({ label, steps, Text, background, light, resume }: Props<Id>) {
+export default function StoryStills<Id extends string>({ label, steps, Text, background, resume }: Props<Id>) {
   const section = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -26,7 +26,7 @@ export default function StoryStills<Id extends string>({ label, steps, Text, bac
   }, [resume]);
 
   return (
-    <section ref={section} data-story="stills" data-light={light || undefined} aria-label={label}>
+    <section ref={section} data-story="stills" aria-label={label}>
       {steps.map(({ id }, i) => (
         <div key={id} data-step={id} className={`relative h-svh min-h-[34rem] overflow-hidden ${background.still(id)}`}>
           <picture>

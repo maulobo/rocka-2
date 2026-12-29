@@ -28,23 +28,18 @@ for (const path of [...pages.map((page) => page.path), "/no-existe"]) {
   });
 }
 
-for (const [name, path, places] of [
-  ["el inicio", "/", [0.28, 0.5, 0.7, 0.99, 1.4]],
-  ["empresa", "/nosotros", [0.02, 0.28, 0.48, 0.72, 0.99]],
-] as const) {
-  test(`${name} es accesible en cada tramo de la historia`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page.locator("[data-story='3d']")).toBeAttached({ timeout: 15_000 });
-    for (const p of places) {
-      await page.evaluate((p) => {
-        const story = document.querySelector<HTMLElement>("[data-story]")!;
-        scrollTo({ top: story.offsetTop + p * (story.offsetHeight - innerHeight), behavior: "instant" });
-      }, p);
-      await page.waitForTimeout(700);
-      expect(await violations(page), `en ${p}`).toEqual([]);
-    }
-  });
-}
+test("el inicio es accesible en cada tramo de la historia", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("[data-story='3d']")).toBeAttached({ timeout: 15_000 });
+  for (const p of [0.28, 0.5, 0.7, 0.99, 1.4]) {
+    await page.evaluate((p) => {
+      const story = document.querySelector<HTMLElement>("[data-story]")!;
+      scrollTo({ top: story.offsetTop + p * (story.offsetHeight - innerHeight), behavior: "instant" });
+    }, p);
+    await page.waitForTimeout(700);
+    expect(await violations(page), `en ${p}`).toEqual([]);
+  }
+});
 
 test("las fotos del taller y el crecimiento son accesibles", async ({ page }) => {
   await page.goto("/");
@@ -59,14 +54,12 @@ test("las fotos del taller y el crecimiento son accesibles", async ({ page }) =>
   }
 });
 
-for (const path of ["/", "/nosotros"]) {
-  test(`${path} es accesible con movimiento reducido`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(path);
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(await violations(page)).toEqual([]);
-  });
-}
+test("el inicio es accesible con movimiento reducido", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  expect(await violations(page)).toEqual([]);
+});
 
 test("los avisos de error y la confirmación son accesibles", async ({ page }) => {
   await page.addInitScript(() => Object.assign(window, { open: () => null }));
@@ -83,4 +76,24 @@ test("los avisos de error y la confirmación son accesibles", async ({ page }) =
   await page.getByRole("button", { name: "Siguiente" }).click();
   await expect(page.getByRole("alert")).toBeVisible();
   expect(await violations(page)).toEqual([]);
+});
+
+test("todos los títulos miden lo mismo en todo el sitio, y ningún texto es más grande", async ({ page }) => {
+  const sizes = new Set<number>();
+  for (const { path } of pages) {
+    await page.goto(path);
+    const { titles, biggest } = await page.evaluate(() => {
+      const size = (e: Element) => Math.round(parseFloat(getComputedStyle(e).fontSize) * 10) / 10;
+      const withText = [...document.querySelectorAll("body *")].filter((e) =>
+        [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim()),
+      );
+      // En /links el título es el logo, que tiene su propio tamaño.
+      const headings = [...document.querySelectorAll("h1, .titulo")].filter((e) => !e.querySelector("svg"));
+      return { titles: headings.map(size), biggest: Math.max(...withText.map(size)) };
+    });
+    titles.forEach((size) => sizes.add(size));
+    expect(biggest, path).toBeLessThanOrEqual(Math.max(...sizes));
+  }
+  expect([...sizes]).toHaveLength(1);
+  expect(Math.max(...sizes)).toBeLessThanOrEqual(44);
 });

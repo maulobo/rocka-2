@@ -7,7 +7,7 @@ for (const { path, es } of pages) {
   test(`entrar directo a ${path}`, async ({ page, request }) => {
     const html = await (await request.get(path)).text();
     expect(html).toContain(`<title>${es.title}</title>`);
-    expect(html).toContain(`content="${es.description}"`);
+    expect(html).toContain(`content="${es.description.replaceAll("&", "&amp;")}"`);
     expect(html).toContain('property="og:image"');
     await page.goto(path);
     await expect(page.locator("h1")).toHaveCount(1);

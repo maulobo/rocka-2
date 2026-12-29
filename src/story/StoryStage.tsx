@@ -27,8 +27,6 @@ export type StoryProps<Id extends string> = {
   className: string;
   /** El fondo detrás del dibujo, animado y en cada imagen fija. */
   background: { animated: string; still: (id: Id) => string };
-  /** Fondo claro: el menú se escribe en azul. */
-  light?: boolean;
 };
 
 /** Una historia que avanza con el scroll: animada en 3D, o en imágenes si no se puede o no conviene. */
@@ -43,7 +41,7 @@ export default function StoryStage<Id extends string>(props: StoryProps<Id>) {
 type AnimatedProps<Id extends string> = StoryProps<Id> & { onFail: (resume: Resume<Id>) => void };
 
 function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
-  const { label, steps, Text, className, background, light } = props;
+  const { label, steps, Text, className, background } = props;
   const [ready, setReady] = useState(false);
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -181,7 +179,6 @@ function AnimatedStory<Id extends string>(props: AnimatedProps<Id>) {
     <section
       ref={section}
       data-story={ready ? "3d" : "loading"}
-      data-light={light || undefined}
       aria-label={label}
       className={`relative ${className}`}
     >

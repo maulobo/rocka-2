@@ -8,7 +8,7 @@ export default function MessageReady({ url, children }: { url: string; children:
   useEffect(() => title.current!.focus(), []);
   return (
     <div>
-      <h2 ref={title} tabIndex={-1} className="titulo text-[clamp(1.7rem,3vw,3rem)] outline-none">
+      <h2 ref={title} tabIndex={-1} className="titulo outline-none">
         {contact.readyTitle}
       </h2>
       <p className="mt-3 text-[1.15rem]">{contact.readyText}</p>

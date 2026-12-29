@@ -21,8 +21,8 @@ async function readPixels(page: Page) {
   });
 }
 
-async function still(page: Page, p: number, scene = "") {
-  await page.goto(`/stills.html?scene=${scene}&p=${p}&w=1200&h=750`);
+async function still(page: Page, p: number) {
+  await page.goto(`/stills.html?p=${p}&w=1200&h=750`);
   await page.waitForSelector("body[data-ready='1']", { timeout: 8000 });
   return readPixels(page);
 }
@@ -43,34 +43,37 @@ test("el óxido termina en pintura clara", async ({ page }) => {
   expect(painted.light).toBeGreaterThan(rust.light + 0.25);
 });
 
-test("la maqueta muestra la planta, la guarda y la vuelve a armar", async ({ page }) => {
-  // El techo rojo de la nave nueva: está al abrir, no está cuando arranca la historia, y es lo último en llegar.
-  expect((await still(page, 0, "planta")).red).toBeGreaterThan(500);
-  expect((await still(page, 0.19, "planta")).red).toBe(0);
-  expect((await still(page, 1, "planta")).red).toBeGreaterThan(500);
+test("la maqueta se va llenando: cada momento suma a la planta", async ({ page }) => {
+  // El techo rojo es de la nave nueva: aparece recién en el último.
+  const red = [];
+  for (const moment of ["arranque", "taller", "entrega", "naves"]) {
+    await page.goto(`/stills.html?plant=${moment}&w=1200&h=750`);
+    await page.waitForSelector("body[data-ready='1']", { timeout: 8000 });
+    red.push((await readPixels(page)).red);
+  }
+  expect(red.slice(0, 3)).toEqual([0, 0, 0]);
+  expect(red[3]).toBeGreaterThan(500);
 });
 
-for (const [file, create] of [["TankScene", "createTankScene"], ["PlantScene", "createPlantScene"]]) {
-  test(`destruir la escena libera todo: ${file}`, async ({ page }) => {
-    const problems: string[] = [];
-    page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()));
-    page.on("pageerror", (e) => problems.push(e.message));
-    await page.goto("/stills.html?idle=1");
-    const left = await page.evaluate(async ([file, create]) => {
-      const { [create]: createScene } = await import(`/src/scene/${file}.ts` as string);
-      const result = [];
-      for (let i = 0; i < 3; i++) {
-        const canvas = document.createElement("canvas");
-        const scene = createScene(canvas, { compact: true, onLost: () => result.push("lost") });
-        scene.resize(600, 400);
-        scene.setProgress(0.5);
-        scene.renderOnce();
-        scene.dispose();
-        result.push(scene.stats().geometries);
-      }
-      return result;
-    }, [file, create]);
-    expect(left).toEqual([0, 0, 0]);
-    expect(problems.filter((t) => !/GPU stall|GL Driver Message/.test(t))).toEqual([]);
+test("destruir la escena libera todo", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && problems.push(m.text()));
+  page.on("pageerror", (e) => problems.push(e.message));
+  await page.goto("/stills.html?idle=1");
+  const left = await page.evaluate(async () => {
+    const { createTankScene } = await import("/src/scene/TankScene.ts" as string);
+    const result = [];
+    for (let i = 0; i < 3; i++) {
+      const canvas = document.createElement("canvas");
+      const scene = createTankScene(canvas, { compact: true, onLost: () => result.push("lost") });
+      scene.resize(600, 400);
+      scene.setProgress(0.5);
+      scene.renderOnce();
+      scene.dispose();
+      result.push(scene.stats().geometries);
+    }
+    return result;
   });
-}
+  expect(left).toEqual([0, 0, 0]);
+  expect(problems.filter((t) => !/GPU stall|GL Driver Message/.test(t))).toEqual([]);
+});

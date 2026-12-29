@@ -24,6 +24,15 @@ test("12 equipos con las cantidades por categoría", () => {
   expect(count).toEqual({ piletas: 3, bombas: 2, cisternas: 4, tanques: 2, tableros: 1 });
 });
 
+test("cada equipo dice para qué sirve, en los dos idiomas", () => {
+  for (const { id, text } of EQUIPMENT) {
+    expect(text.es.length, id).toBeGreaterThan(50);
+    expect(text.en.length, id).toBeGreaterThan(50);
+  }
+  openCatalog();
+  expect(screen.getByRole("article", { name: /agitación de lodo/ })).toHaveTextContent(/partículas sólidas en suspensión/);
+});
+
 test("todos tienen sus dos dibujos", () => {
   for (const { kind } of EQUIPMENT) {
     expect(existsSync(`public/equipment/${kind}-line.webp`)).toBe(true);
@@ -54,7 +63,7 @@ test("filtrar por cisternas muestra 4 y lo anuncia", async () => {
 
 test("pedir una bomba lleva al pedido con el tipo elegido", () => {
   openCatalog();
-  const pump = screen.getByRole("article", { name: /Bomba de agua 8×6/ });
+  const pump = screen.getByRole("article", { name: /Bomba centrífuga 8×6/ });
   expect(within(pump).getByRole("link")).toHaveAttribute("href", "/consulta?tipo=bombas");
 });
 

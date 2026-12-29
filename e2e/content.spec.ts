@@ -55,6 +55,24 @@ test("cada servicio lleva a su página", async ({ page }) => {
   }
 });
 
+test("Fabricación explica las cinco piletas y lo demás que se fabrica", async ({ page }) => {
+  await page.goto("/servicios/fabricacion");
+  const tanks = page.getByRole("region", { name: "Piletas" });
+  await expect(tanks.getByRole("heading", { level: 3 })).toHaveText([
+    "Acumulación de agua y lodo",
+    "Agitación de lodos",
+    "Desfogue",
+    "Con zaranda",
+    "Ensayo",
+  ]);
+  const photo = tanks.getByRole("img");
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  for (const name of ["Cisternas y tanques", "Estructuras y plataformas", "Piping", "Tráilers y módulos habitacionales"]) {
+    await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  }
+});
+
 for (const path of ["/servicios", "/servicios/fabricacion", "/servicios/piping", "/servicios/arenado", "/nosotros"]) {
   test(`${path} cierra con un solo llamado y entra en pantalla`, async ({ page }) => {
     await page.goto(path);

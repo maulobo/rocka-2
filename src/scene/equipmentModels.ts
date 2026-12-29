@@ -24,6 +24,7 @@ export const EQUIPMENT_KINDS = [
   "estructura",
   "skid",
   "piping",
+  "modulo",
 ] as const;
 export type EquipmentKind = (typeof EQUIPMENT_KINDS)[number];
 
@@ -453,6 +454,41 @@ function buildPiping(model: Model) {
   model.add(merge([drum(0.25, 0.02, "x", 2.91, low, 0.62), drum(0.25, 0.02, "x", 2.91, high, -0.25)]), "dark", { outline: [] });
 }
 
+/** Módulo habitacional sobre patín: puerta, dos ventanas, escalón y equipo de aire. */
+function buildModule(model: Model) {
+  const [length, width, height] = [7.2, 2.7, 2.7];
+  const floor = 0.42;
+  const front = width / 2;
+  const middle = floor + height / 2;
+  const span = (count: number, size: number) => Array.from({ length: count + 1 }, (_, i) => -size / 2 + (i * size) / count);
+  model.add(
+    merge([
+      ...[-0.95, 0.95].map((z) => iBeam(length + 0.7, "x", 0, 0.17, z, 0.32)),
+      ...[-3.2, -1.1, 1.1, 3.2].map((x) => iBeam(1.9, "z", x, 0.17, 0, 0.26)),
+      box(length + 0.06, 0.12, width + 0.06, 0, floor - 0.06, 0),
+      box(length + 0.16, 0.16, width + 0.16, 0, floor + height + 0.04, 0),
+    ]),
+    "black",
+  );
+  model.add(box(length, height, width, 0, middle, 0), "white");
+  model.add(
+    merge([
+      ...span(6, length - 0.1).map((x) => box(0.07, height, 0.05, x, middle, front + 0.01)),
+      ...span(3, width - 0.1).map((z) => box(0.05, height, 0.07, length / 2 + 0.01, middle, z)),
+    ]),
+    "steel",
+  );
+  const windows = [0.55, 2.35];
+  model.add(
+    merge([box(1.02, 2.12, 0.07, -1.85, floor + 1.08, front + 0.03), ...windows.map((x) => box(1.24, 1, 0.07, x, floor + 1.6, front + 0.03))]),
+    "blue",
+  );
+  model.add(box(0.86, 1.96, 0.05, -1.85, floor + 1.02, front + 0.07), "white");
+  model.add(merge([box(0.46, 0.6, 0.04, -1.85, floor + 1.55, front + 0.09), ...windows.map((x) => box(1.06, 0.82, 0.05, x, floor + 1.6, front + 0.06))]), "dark");
+  model.add(merge([box(1.1, 0.08, 0.42, -1.85, 0.32, front + 0.3), box(1.1, 0.08, 0.42, -1.85, 0.1, front + 0.68)]), "yellow");
+  model.add(box(0.36, 0.66, 0.95, length / 2 + 0.2, floor + 1.95, 0), "steel");
+}
+
 const BUILDERS: Record<Exclude<EquipmentKind, "pileta-agitacion">, (model: Model) => void> = {
   "pileta-acumulacion": buildAccumulationTank,
   bomba: buildPump,
@@ -463,6 +499,7 @@ const BUILDERS: Record<Exclude<EquipmentKind, "pileta-agitacion">, (model: Model
   estructura: buildStructure,
   skid: buildSkid,
   piping: buildPiping,
+  modulo: buildModule,
 };
 
 export function buildEquipment(kind: EquipmentKind): Pick<Model, "parts" | "lines"> {

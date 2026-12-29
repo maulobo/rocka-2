@@ -138,7 +138,7 @@ export default function ConsultaWizard() {
               next();
             }}
           >
-            <h2 ref={title} tabIndex={-1} className="titulo mb-8 text-[clamp(1.7rem,3vw,3rem)] outline-none">
+            <h2 ref={title} tabIndex={-1} className="titulo mb-8 outline-none">
               {heading}
             </h2>
             <Body data={data} set={set} />

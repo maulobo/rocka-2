@@ -22,8 +22,8 @@ export default function ArenadoPage() {
         <ul className="grid gap-x-[clamp(2rem,5vw,5.5rem)] gap-y-10 md:grid-cols-3">
           {blasting.items.map(({ title, text }) => (
             <li key={title}>
-              <h2 className="titulo text-[clamp(1.6rem,2.5vw,2.6rem)]">{title}</h2>
-              <p className="mt-4 max-w-[38ch] text-[clamp(1rem,1.2vw,1.15rem)]">{text}</p>
+              <h2 className="subtitulo">{title}</h2>
+              <p className="cuerpo mt-3 max-w-[42ch]">{text}</p>
             </li>
           ))}
         </ul>

@@ -20,8 +20,8 @@ export default function AlquilerPage() {
           </div>
           <div data-line aria-hidden="true" className="tajo-linea" />
           <div className="tajo-texto">
-            <h1 className="titulo text-[clamp(2.35rem,5.3vw,6.6rem)]">{equipment.title}</h1>
-            <p className="mt-[clamp(1rem,1.9vw,2.25rem)] max-w-[38ch] text-[clamp(1.05rem,1.35vw,1.6rem)] leading-[1.45] text-bruma">
+            <h1 className="titulo">{equipment.title}</h1>
+            <p className="cuerpo mt-3 max-w-[42ch] text-bruma">
               {equipment.lead}
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function AlquilerPage() {
   );
 }
 
-function EquipmentCard({ kind, scale, name, capacity, specs, tipo, delay }: Equipment & { delay: number }) {
+function EquipmentCard({ kind, scale, name, capacity, text, specs, tipo, delay }: Equipment & { delay: number }) {
   const { copy, lang } = useLanguage();
   const title = useId();
   return (
@@ -77,8 +77,9 @@ function EquipmentCard({ kind, scale, name, capacity, specs, tipo, delay }: Equi
       <BlueprintImage kind={kind} scale={scale} delay={delay} className="-mx-[clamp(1.1rem,1.9vw,1.9rem)] mb-2" />
       <h2 id={title} className="text-[1.15rem] font-[650]">
         {name[lang]}
-        {capacity && <span className="titulo mt-1.5 block text-[clamp(2rem,3vw,3rem)]">{capacity[lang]}</span>}
+        {capacity && <span className="subtitulo mt-0.5 block">{capacity[lang]}</span>}
       </h2>
+      <p className="mt-3 max-w-[44ch]">{text[lang]}</p>
       <dl className="mt-4 mb-6 space-y-1.5 text-bruma">
         {specs.map(({ label, value }) => (
           <div key={label.es} className="flex flex-wrap gap-x-2">

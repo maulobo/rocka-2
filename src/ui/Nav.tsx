@@ -110,7 +110,7 @@ export default function Nav() {
         <ul className="mt-auto flex flex-col gap-3 pb-10">
           {[...links, { to: "/contacto", label: nav.contact }].map(({ to, label }) => (
             <li key={to}>
-              <Link to={to} onClick={() => menu.current?.close()} className="titulo block py-1 text-[clamp(2.2rem,12vw,4rem)]">
+              <Link to={to} onClick={() => menu.current?.close()} className="titulo block py-2">
                 {label}
               </Link>
             </li>

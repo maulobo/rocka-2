@@ -22,7 +22,7 @@ export default function Workshop() {
 
   return (
     <section className="relative z-10 bg-noche text-tiza">
-      <h2 className="titulo px-margen py-[clamp(6rem,20vh,13rem)] text-[clamp(1.9rem,6.4vw,7.4rem)]">
+      <h2 className="titulo px-margen py-[clamp(4rem,13vh,8rem)]">
         <span className="block">{title[0]}</span> <span className="block">{title[1]}</span>
       </h2>
       <div ref={track} data-workshop className="motion-safe:h-[440svh]">
@@ -35,8 +35,8 @@ export default function Workshop() {
             >
               <Photo name={PHOTOS[i]} alt={alt} className="absolute inset-0 size-full compact:h-[calc(100%-11.5rem)]" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-plano via-plano/70 to-transparent px-margen pt-[22vh] pb-[clamp(2rem,6svh,4rem)] compact:top-[calc(100%-11.5rem)] compact:bg-none compact:pt-6">
-                <h3 className="titulo text-[clamp(2.4rem,9vw,10rem)]">{title}</h3>
-                <p className="mt-3 max-w-[52ch] text-[clamp(1.05rem,1.45vw,1.45rem)] md:mt-5">{text}</p>
+                <h3 className="titulo">{title}</h3>
+                <p className="cuerpo mt-2 max-w-[52ch]">{text}</p>
               </div>
             </li>
           ))}
