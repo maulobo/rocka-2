@@ -1,103 +1,66 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { useLanguage } from "../context/LanguageContext";
+import { useLanguage } from "../context/useLanguage";
+import { trailing, useScrub } from "../lib/useScrub";
+import { range } from "../lib/math";
+import ContactCall from "../ui/ContactCall";
+import PageHeader from "../ui/PageHeader";
+import Photo from "../ui/Photo";
 
-import CTABanner from "../components/CTABanner";
+/** En el mismo orden que `copy.services.items`. */
+const SERVICES: { to: string; photo: string; focus?: string }[] = [
+  { to: "/servicios/fabricacion", photo: "casco" },
+  { to: "/servicios/piping", photo: "manifold" },
+  { to: "/servicios/arenado", photo: "arenar", focus: "object-top" },
+  { to: "/servicios/alquiler", photo: "pasarela" },
+];
 
+/** Los cuatro servicios, unidos por una línea roja que se dibuja al bajar y termina en el llamado. */
 export default function ServicesPage() {
-  const { t } = useLanguage();
-  const { items } = t.services;
+  const { services } = useLanguage().copy;
+  const list = useRef<HTMLUListElement>(null);
+
+  useScrub(
+    list,
+    (p) => {
+      const tip = p * list.current!.offsetHeight;
+      for (const band of list.current!.children as HTMLCollectionOf<HTMLElement>) {
+        band.style.setProperty("--p", String(range(tip, band.offsetTop, band.offsetTop + band.offsetHeight)));
+      }
+    },
+    trailing,
+  );
 
   return (
     <>
-      {/* PAGE HERO */}
-      <section className="border-b border-[#1C2028] pt-32 pb-20 px-8 md:px-16 lg:px-20 relative overflow-hidden grid-bg">
-        <div className="max-w-7xl mx-auto relative z-10">
-          {/* Breadcrumb */}
-          <div className="section-label mb-6 flex items-center gap-2">
-            <Link to="/" className="hover:text-[#9D031A] transition">
-              HOME
-            </Link>
-            <span className="text-[#333]">→</span>
-            <span className="text-[#9D031A]">
-              {t.nav.services.toUpperCase()}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
-            <div>
-              <div className="section-label mb-4">{t.services.overline}</div>
-              <h1 className="title-primary leading-[0.9]">
-                {t.services.title}
-              </h1>
+      <PageHeader title={services.title} lead={services.lead} />
+      <ul ref={list} className="relative">
+        {services.items.map(({ title, text, link, alt }, i) => (
+          <li
+            key={title}
+            data-side={i % 2 ? "right" : "left"}
+            className={`tajo group ${i % 2 ? "bg-plano" : "bg-noche"} has-[a:focus-visible]:outline-3 has-[a:focus-visible]:-outline-offset-8 has-[a:focus-visible]:outline-tiza`}
+          >
+            <div className="tajo-foto">
+              <Photo name={SERVICES[i].photo} shape="half" alt={alt} className={`size-full ${SERVICES[i].focus ?? ""}`} />
             </div>
-            <div>
-              <p className="text-base md:text-lg text-[#AAA] leading-relaxed mb-8">
-                {t.services.subtitle}
+            <div data-line aria-hidden="true" className="tajo-linea" />
+            <div className="tajo-texto">
+              <h2 className="titulo text-[clamp(2rem,4.6vw,6rem)]">{title}</h2>
+              <p className="mt-[clamp(0.75rem,1.6vw,1.75rem)] mb-[clamp(0.5rem,1vw,1rem)] max-w-[40ch] text-[clamp(1rem,1.35vw,1.6rem)] leading-[1.45] text-bruma">
+                {text}
               </p>
-              {/* Quick jump */}
-              <div className="flex flex-wrap gap-3">
-                {items.map((s) => (
-                  <Link
-                    key={s.num}
-                    to={s.path}
-                    className="border border-[#252B35] hover:border-[#9D031A] hover:text-[#9D031A] px-4 py-2 text-[11px] uppercase tracking-[0.12em] transition-colors font-bold"
-                  >
-                    {s.tag}
-                  </Link>
-                ))}
-              </div>
+              <Link
+                to={SERVICES[i].to}
+                className="inline-block py-1.5 font-[650] underline decoration-2 underline-offset-[0.35em] outline-none group-hover:decoration-4 after:absolute after:inset-0"
+              >
+                {link}
+              </Link>
             </div>
-          </div>
-
-          <div className="mt-12 hazard-stripe h-[3px] w-full opacity-30" />
-        </div>
-      </section>
-
-      {/* 3 SERVICE UNITS — intro cards */}
-      {items.map((s, idx) => (
-        <section
-          key={s.num}
-          className={`border-b border-[#1C2028] py-16 md:py-20 px-8 md:px-16 lg:px-20 flex justify-center relative overflow-hidden ${
-            idx % 2 === 1 ? "bg-[#121620]" : ""
-          }`}
-        >
-          {idx % 2 === 0 && (
-            <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-          )}
-
-          <div className="max-w-7xl w-full relative z-10">
-            <div className="grid grid-cols-1 gap-10 md:gap-14">
-              <div>
-                <div className="mb-4">
-                  <span className="text-[9px] uppercase tracking-[0.2em] text-[#9D031A] border border-[#9D031A]/30 px-2 py-1 inline-block font-bold">
-                    {s.tag}
-                  </span>
-                </div>
-                <div className="section-label mb-3">{s.hook}</div>
-                <h2 className="text-4xl md:text-5xl lg:text-6xl mb-6 leading-tight font-black uppercase tracking-tight">
-                  {s.title}
-                </h2>
-                <p className="text-base md:text-lg text-[#C8C8D4] leading-relaxed mb-8 max-w-3xl">
-                  {s.desc}
-                </p>
-                <div className="hazard-stripe h-[2px] w-full opacity-20 mb-6" />
-                <div className="text-[10px] text-[#BBB] uppercase tracking-[0.2em] mb-8 font-bold">
-                  {s.detail}
-                </div>
-                <Link
-                  to={s.path}
-                  className="inline-block border border-[#0F215A] text-[#0F215A] px-8 py-3 text-sm uppercase tracking-[0.15em] hover:bg-[#0F215A] hover:text-[#E8ECF0] transition pulse-glow-blue font-black italic"
-                >
-                  {t.services.learnMore}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      {/* CTA */}
-      <CTABanner />
+          </li>
+        ))}
+      </ul>
+      <ContactCall />
     </>
   );
 }

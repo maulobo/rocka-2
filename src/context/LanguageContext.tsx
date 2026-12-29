@@ -1,35 +1,45 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  type ReactNode,
-} from "react";
-import { translations, type Lang, type Translations } from "../i18n/translations";
+import { useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { en } from "../i18n/en";
+import { es } from "../i18n/es";
+import { LanguageContext, type Lang } from "./useLanguage";
 
-type LanguageContextType = {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-  t: Translations;
-  toggleLang: () => void;
-};
+const STORAGE_KEY = "rolcka-lang";
+const COPY = { es, en };
 
-const LanguageContext = createContext<LanguageContextType | null>(null);
-
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("es");
-  const t = translations[lang];
-
-  const toggleLang = () => setLang((prev) => (prev === "es" ? "en" : "es"));
-
-  return (
-    <LanguageContext.Provider value={{ lang, setLang, t, toggleLang }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+// En navegación privada el almacenamiento puede lanzar: el idioma funciona igual, sin recordarse.
+function readStored(): Lang {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "es";
+  } catch {
+    return "es";
+  }
 }
 
-export function useLanguage() {
-  const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
-  return ctx;
+function store(lang: Lang) {
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    /* sin almacenamiento */
+  }
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Lang>(readStored);
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = lang;
+    store(lang);
+  }, [lang]);
+
+  const value = useMemo(
+    () => ({
+      lang,
+      setLang,
+      toggleLang: () => setLang((prev) => (prev === "es" ? "en" : "es")),
+      copy: COPY[lang],
+    }),
+    [lang],
+  );
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

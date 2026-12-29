@@ -1,50 +1,47 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import WhatsAppButton from "./components/WhatsAppButton";
-import HomePage from "./pages/HomePage";
-import ServicesPage from "./pages/ServicesPage";
-import NosotrosPage from "./pages/NosotrosPage";
-import ContactPage from "./pages/ContactPage";
+import redirects from "./data/redirects.json";
 import AlquilerPage from "./pages/AlquilerPage";
-import FabricacionPage from "./pages/FabricacionPage";
 import ArenadoPage from "./pages/ArenadoPage";
-import PipingPage from "./pages/PipingPage";
-import ClientesPage from "./pages/ClientesPage";
 import ConsultaPage from "./pages/ConsultaPage";
+import ContactPage from "./pages/ContactPage";
+import FabricacionPage from "./pages/FabricacionPage";
+import HomePage from "./pages/HomePage";
+import LinksPage from "./pages/LinksPage";
+import NosotrosPage from "./pages/NosotrosPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import PipingPage from "./pages/PipingPage";
+import ServicesPage from "./pages/ServicesPage";
+import Layout from "./ui/Layout";
+
+const router = createBrowserRouter([
+  // Vercel ya redirige estas direcciones; acá cubren desarrollo y cualquier otro servidor.
+  ...redirects.map(({ from, to, lang }) => ({
+    path: from,
+    element: <Navigate to={lang ? `${to}?lang=${lang}` : to} replace />,
+  })),
+  { element: <Layout bare />, children: [{ path: "/links", element: <LinksPage /> }] },
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <HomePage /> },
+      { path: "/servicios", element: <ServicesPage /> },
+      { path: "/servicios/alquiler", element: <AlquilerPage /> },
+      { path: "/servicios/fabricacion", element: <FabricacionPage /> },
+      { path: "/servicios/arenado", element: <ArenadoPage /> },
+      { path: "/servicios/piping", element: <PipingPage /> },
+      { path: "/nosotros", element: <NosotrosPage /> },
+      { path: "/contacto", element: <ContactPage /> },
+      { path: "/consulta", element: <ConsultaPage /> },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+]);
 
 export default function App() {
   return (
     <LanguageProvider>
-      <BrowserRouter>
-        <div className="min-h-screen bg-[#1C1F27] text-[#E8ECF0] noise-overlay">
-          <Navbar />
-          <main>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/servicios" element={<ServicesPage />} />
-              <Route path="/servicios/alquiler" element={<AlquilerPage />} />
-              <Route path="/servicios/fabricacion" element={<FabricacionPage />} />
-              <Route path="/servicios/arenado" element={<ArenadoPage />} />
-              <Route path="/servicios/piping" element={<PipingPage />} />
-<Route path="/nosotros" element={<NosotrosPage />} />
-              <Route path="/contacto" element={<ContactPage />} />
-              <Route path="/clientes" element={<ClientesPage />} />
-              <Route path="/consulta" element={<ConsultaPage />} />
-              {/* EN aliases */}
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/about" element={<NosotrosPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/clients" element={<ClientesPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </main>
-          <Footer />
-          <WhatsAppButton />
-        </div>
-      </BrowserRouter>
+      <RouterProvider router={router} />
     </LanguageProvider>
   );
 }

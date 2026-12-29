@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/bombas",
+      "destination": "/servicios/alquiler",
+      "permanent": true
+    },
+    {
+      "source": "/clientes",
+      "destination": "/nosotros",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/servicios?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/nosotros?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/clients",
+      "destination": "/nosotros?lang=en",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contacto?lang=en",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

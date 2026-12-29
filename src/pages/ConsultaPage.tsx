@@ -1,14 +1,15 @@
-import { useEffect } from "react";
 import ConsultaWizard from "../components/ConsultaWizard";
+import { useLanguage } from "../context/useLanguage";
+import PageHeader from "../ui/PageHeader";
 
 export default function ConsultaPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
+  const { order } = useLanguage().copy;
   return (
-    <div className="pt-20 bg-[#0E1016] min-h-screen">
-      <ConsultaWizard />
-    </div>
+    <>
+      <PageHeader title={order.title} lead={order.lead} />
+      <div lang="es" className="px-margen pb-[clamp(4rem,11vh,8rem)]">
+        <ConsultaWizard />
+      </div>
+    </>
   );
 }

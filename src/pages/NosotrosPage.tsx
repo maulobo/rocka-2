@@ -1,118 +1,70 @@
-import { motion } from "framer-motion";
-import About from "../components/About";
-import Clients from "../components/Clients";
-import CTABanner from "../components/CTABanner";
-import { EASE, fadeUp } from "../lib/animations";
-import hero1 from "../assets/hero/hero1.png";
-import hero2 from "../assets/hero/hero2.png";
-import hero3 from "../assets/hero/hero3.png";
-import hero4 from "../assets/hero/hero4.png";
-import piletaImg from "../assets/pileta.png";
-import piletaAgitacionImg from "../assets/pileta-agitacion.png";
+import { useLanguage } from "../context/useLanguage";
+import PlantStory from "../story/PlantStory";
+import Band from "../ui/Band";
+import ClientLogos from "../ui/ClientLogos";
+import ContactCall from "../ui/ContactCall";
 
-const galleryItems = [
-  { src: hero1, alt: "Operaciones en campo", featured: true },
-  { src: hero2, alt: "Equipamiento industrial" },
-  { src: piletaImg, alt: "Pileta de almacenamiento" },
-  { src: hero3, alt: "Instalaciones Rolcka" },
-  { src: hero4, alt: "Trabajos de fabricación" },
-  { src: piletaAgitacionImg, alt: "Pileta de agitación" },
-];
+const COLUMN_TITLE = "titulo mb-[clamp(1.75rem,5vh,3rem)] max-w-[14ch] text-[clamp(1.8rem,3.2vw,3.4rem)] text-noche";
+const ROW = "grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t border-noche/20 py-4 md:py-5";
+const ROW_TITLE = "text-[clamp(1.2rem,1.9vw,1.8rem)] font-[680] tracking-[-0.02em]";
 
 export default function NosotrosPage() {
+  const { company, site } = useLanguage().copy;
   return (
     <>
-      {/* HISTORY + MISSION + VISION */}
-      <About />
-
-      {/* GALLERY */}
-      <section className="border-b border-[#1C2028] py-20 md:py-28 px-8 md:px-16 lg:px-20 bg-[#0E1016]">
-        <div className="max-w-7xl mx-auto">
-
-          {/* Header */}
-          <motion.div
-            className="section-label mb-4"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-          >
-            — Instalaciones
-          </motion.div>
-
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-            <div className="overflow-hidden">
-              <motion.h2
-                className="title-primary"
-                initial={{ y: "105%", skewX: -2, opacity: 0 }}
-                whileInView={{ y: "0%", skewX: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-              >
-                CAMPO & TALLER
-              </motion.h2>
+      <PlantStory />
+      {/* Por encima de la maqueta, que queda fija detrás. */}
+      <div className="relative z-10">
+        <section className="papel-claro grid gap-x-[clamp(2.5rem,7vw,8rem)] gap-y-[clamp(3rem,9vh,5rem)] px-margen py-[clamp(5rem,16vh,11rem)] text-tinta md:grid-cols-2">
+          {[
+            [company.missionTitle, company.mission],
+            [company.visionTitle, company.vision],
+          ].map(([title, text]) => (
+            <div key={title}>
+              <h2 className="titulo text-[clamp(2.4rem,6.2vw,7.4rem)] text-noche">{title}</h2>
+              <p className="mt-[clamp(1rem,3vh,2rem)] max-w-[34ch] text-[clamp(1.2rem,1.75vw,1.9rem)] leading-[1.4]">{text}</p>
             </div>
-            <motion.p
-              className="text-base text-[#C0C8D4] leading-relaxed max-w-sm md:text-right"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
-            >
-              Equipos, instalaciones y el trabajo real detrás de cada proyecto en campo.
-            </motion.p>
-          </div>
+          ))}
+        </section>
 
-          {/* Grid */}
-          <div
-            className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3"
-            style={{ gridTemplateRows: "repeat(3, 220px)" }}
-          >
-            {/* Featured — big */}
-            <motion.div
-              className="col-span-2 row-span-2 overflow-hidden group relative"
-              initial={{ opacity: 0, scale: 0.97 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.9, ease: EASE }}
-            >
-              <img
-                src={galleryItems[0].src}
-                alt={galleryItems[0].alt}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-[#0E1016]/20 group-hover:bg-transparent transition-colors duration-500" />
-            </motion.div>
+        <section aria-labelledby="values" className="bg-noche px-margen py-[clamp(4rem,13vh,9rem)]">
+          <h2 id="values" className="titulo mb-[clamp(1.75rem,5vh,3rem)] text-[clamp(1.4rem,2.1vw,2.4rem)]">{company.valuesTitle}</h2>
+          <ul className="flex flex-wrap gap-x-[0.62em] gap-y-[0.12em] text-[clamp(2.1rem,6vw,7.2rem)] leading-[1.12] font-[700] tracking-[-0.04em] font-stretch-[118%] compact:flex-col">
+            {company.values.map((value) => <li key={value}>{value}</li>)}
+          </ul>
+        </section>
 
-            {/* Small images — right column rows 1 & 2 + bottom row */}
-            {galleryItems.slice(1).map((item, i) => (
-              <motion.div
-                key={i}
-                className="overflow-hidden group relative"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.8, delay: 0.08 * (i + 1), ease: EASE }}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-[#0E1016]/25 group-hover:bg-transparent transition-colors duration-500" />
-              </motion.div>
-            ))}
-          </div>
-
+        <div className="grid gap-x-[clamp(2.5rem,7vw,8rem)] gap-y-16 bg-tiza px-margen py-[clamp(4rem,13vh,9rem)] text-tinta lg:grid-cols-2">
+          <section aria-labelledby="certs">
+            <h2 id="certs" className={COLUMN_TITLE}>{company.certsTitle}</h2>
+            <ul>
+              {company.certs.map(({ title, text, status, active }) => (
+                <li key={title} className={ROW}>
+                  <h3 className={ROW_TITLE}>{title}</h3>
+                  <p className={`font-[650] ${active ? "text-noche" : "text-tinta/75"}`}>{status}</p>
+                  <p className="col-span-2 text-tinta/80">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section aria-labelledby="circles">
+            <h2 id="circles" className={COLUMN_TITLE}>{company.circlesTitle}</h2>
+            <ul>
+              {company.circles.map(({ title, text }) => (
+                <li key={title} className={ROW}>
+                  <h3 className={ROW_TITLE}>{title}</h3>
+                  <p className="col-span-2 text-tinta/80">{text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
-      </section>
 
-      {/* CLIENTS */}
-      <Clients />
-
-      {/* CTA */}
-      <CTABanner />
+        <Band title={site.clients} tone="tiza" className="pt-0! [&_h2]:text-noche">
+          <ClientLogos tone="dark" />
+        </Band>
+        <ContactCall />
+      </div>
     </>
   );
 }

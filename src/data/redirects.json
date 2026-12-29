@@ -1,0 +1,8 @@
+[
+  { "from": "/bombas", "to": "/servicios/alquiler" },
+  { "from": "/clientes", "to": "/nosotros" },
+  { "from": "/services", "to": "/servicios", "lang": "en" },
+  { "from": "/about", "to": "/nosotros", "lang": "en" },
+  { "from": "/clients", "to": "/nosotros", "lang": "en" },
+  { "from": "/contact", "to": "/contacto", "lang": "en" }
+]

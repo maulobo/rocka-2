@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+test-results
+playwright-report
+
+# Fotos originales: pesan mucho. A la web van las versiones achicadas, en public/
+/fotos/
