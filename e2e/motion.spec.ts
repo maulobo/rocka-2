@@ -124,26 +124,33 @@ test("la rueda sobre un campo largo mueve el campo, no la página", async ({ pag
   expect(await page.evaluate(() => scrollY)).toBe(before);
 });
 
-for (const [path, near, images] of [
-  ["/", "[data-workshop]", "[data-workshop] img"],
-  ["/servicios/alquiler", "article", "li:first-child article [data-build] img"],
-] as const) {
-  test(`en ${path} las imágenes ya están cuando les toca aparecer, aunque la red sea lenta`, async ({ page }) => {
-    await page.route(/\/(fotos|equipment)\//, async (route) => {
-      await new Promise((r) => setTimeout(r, 400));
-      await route.continue();
-    });
+const missing = (page: Page) =>
+  page.locator("main img").evaluateAll((all) =>
+    (all as HTMLImageElement[]).filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src.split("/").pop()),
+  );
+
+for (const path of ["/", "/servicios/alquiler", "/nosotros"]) {
+  test(`${path} baja todas sus fotos apenas abre, sin esperar a que llegues a ellas`, async ({ page }) => {
     await page.goto(path);
-    // Dos pantallas antes de llegar: a una bajada tranquila le quedan más de un segundo.
-    await page.evaluate((near) => {
-      const top = document.querySelector(near)!.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: Math.max(0, top - innerHeight * 1.9), behavior: "instant" });
-    }, near);
-    const loaded = () =>
-      page.locator(images).evaluateAll((all) => all.every((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0));
-    await expect.poll(loaded, { timeout: 2500 }).toBe(true);
+    await expect.poll(() => missing(page), { timeout: 6000 }).toEqual([]);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
   });
 }
+
+test("al cambiar de página también se adelantan las fotos de la nueva", async ({ page }) => {
+  await page.goto("/contacto");
+  await expect(loader(page)).toHaveCount(0);
+  await follow(page, "/servicios/alquiler");
+  await expect(page).toHaveURL(/alquiler$/);
+  await expect.poll(() => missing(page), { timeout: 6000 }).toEqual([]);
+});
+
+test("con el ahorro de datos prendido, solo se bajan las fotos que se van viendo", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
+  await page.goto("/servicios/alquiler");
+  await page.waitForTimeout(3000);
+  expect((await missing(page)).length).toBeGreaterThan(5);
+});
 
 /** Cuánto le falta subir a cada palabra de un título. En cero, ya está en su lugar. */
 const lift = (title: Locator) =>

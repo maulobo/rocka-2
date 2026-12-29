@@ -20,13 +20,6 @@ export default function BlueprintImage({ kind, scale = 1, delay = 0, className =
   const solid = useRef<HTMLImageElement>(null);
   const [built, setBuilt] = useState(false);
 
-  // Tapada por el corte, el navegador la da por fuera de pantalla y no la baja: se le pide un poco antes de llegar.
-  useEffect(
-    () =>
-      watchVisible(frame.current!, (near) => near && (solid.current!.loading = "eager"), { rootMargin: "120% 0px" }),
-    [],
-  );
-
   useEffect(() => {
     if (built) return;
     let watching = true;
@@ -34,6 +27,8 @@ export default function BlueprintImage({ kind, scale = 1, delay = 0, className =
       frame.current!,
       async (visible) => {
         if (!visible) return;
+        // Tapada por el corte, el navegador la da por fuera de pantalla: si nadie la pidió todavía, no la baja nunca.
+        solid.current!.loading = "eager";
         await solid.current!.decode().catch(() => {});
         if (watching) setBuilt(true);
       },

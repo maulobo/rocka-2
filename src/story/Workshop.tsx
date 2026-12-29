@@ -1,8 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useLanguage } from "../context/useLanguage";
 import { lower, raise } from "../lib/rise";
 import { useScrub } from "../lib/useScrub";
-import { watchVisible } from "../lib/watchVisible";
 import Photo from "../ui/Photo";
 import { wipeAt } from "./wipe";
 import { RiseText, RiseTitle } from "../ui/Rise";
@@ -31,17 +30,6 @@ export default function Workshop() {
       else if (wipe >= UNCOVERED && !layer.dataset.sube) void raise(layer);
     });
   });
-
-  // Tapadas por el corte, el navegador no las baja hasta que asoman: se piden todas un poco antes de llegar.
-  useEffect(
-    () =>
-      watchVisible(
-        track.current!,
-        (near) => near && track.current?.querySelectorAll("img").forEach((photo) => (photo.loading = "eager")),
-        { rootMargin: "200% 0px" },
-      ),
-    [],
-  );
 
   return (
     <section className="relative z-10 bg-noche text-tiza">

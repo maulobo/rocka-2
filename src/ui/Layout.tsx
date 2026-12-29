@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Outlet, ScrollRestoration, useLocation, useSearchParams } from "react-router-dom";
 import { useLanguage } from "../context/useLanguage";
+import { loadAhead } from "../lib/loadAhead";
 import { settleScroll } from "../lib/smoothScroll";
 import { usePageMeta } from "../lib/usePageMeta";
 import Footer from "./Footer";
@@ -24,6 +25,7 @@ export default function Layout({ bare = false }: { bare?: boolean }) {
   usePageMeta(pathname);
   useLangParam();
   useEffect(settleScroll, [pathname]);
+  useEffect(loadAhead, [pathname]);
   return (
     <>
       <a

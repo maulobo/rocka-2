@@ -17,7 +17,7 @@ export default function AlquilerPage() {
       <header className="bg-plano pt-[4.7rem] md:pt-[5.4rem]">
         <div className="tajo tajo-solo" data-side="right">
           <div className="tajo-foto">
-            <Photo name="pileta" shape="half" alt={equipment.photoAlt} className="size-full" />
+            <Photo name="pileta" shape="half" alt={equipment.photoAlt} priority className="size-full" />
           </div>
           <div data-line aria-hidden="true" className="tajo-linea" />
           <div className="tajo-texto">
